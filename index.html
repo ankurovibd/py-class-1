@@ -1,614 +1,2287 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="antialiased">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>High Tech Super Shop V1.0 – Smart Retail & POS System</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<style>
-:root {
-  --bg: #F4F6FB;
-  --surface: #FFFFFF;
-  --ink: #0F172A;
-  --muted: #526077;
-  --line: #E2E8F0;
-  --brand: #6366F1;
-  --brand-2: #EC4899;
-  --brand-3: #06B6D4;
-  --brand-ink: #FFFFFF;
-  --coupon: #F59E0B;
-  --soft: #EEF2FF;
-  --grad-main: linear-gradient(135deg, #6366F1 0%, #A855F7 50%, #EC4899 100%);
-  --grad-cyan: linear-gradient(135deg, #06B6D4 0%, #3B82F6 100%);
-  --grad-amber: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-  --grad-emerald: linear-gradient(135deg, #10B981 0%, #059669 100%);
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাংলা মার্ট (Bangla Mart) — POS &amp; Departmental Store ERP</title>
+  <!-- Google Fonts: Hind Siliguri (Bengali), Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #070B19;
-    --surface: #11182C;
-    --ink: #F8FAFC;
-    --muted: #94A3B8;
-    --line: #1E293B;
-    --brand: #818CF8;
-    --brand-2: #F472B6;
-    --brand-3: #22D3EE;
-    --brand-ink: #FFFFFF;
-    --soft: #1E1B4B;
-  }
-}
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          borderRadius: {
+            '2xl': '1rem',
+            '3xl': '1.5rem',
+          }
+        }
+      }
+    };
+  </script>
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #070B19;
-  --surface: #11182C;
-  --ink: #F8FAFC;
-  --muted: #94A3B8;
-  --line: #1E293B;
-  --brand: #818CF8;
-  --brand-2: #F472B6;
-  --brand-3: #22D3EE;
-  --brand-ink: #FFFFFF;
-  --soft: #1E1B4B;
-}
+  <!-- Embedded Bangladeshi Design System (Bottle Green #006A4E & Crimson Sun #F42A41) -->
+  <style>
+    :root {
+      --brand-primary: #006a4e;
+      --brand-primary-hover: #00523c;
+      --brand-primary-soft: rgba(0, 106, 78, 0.12);
+      --brand-crimson: #f42a41;
+      --brand-gold: #d97706;
+      --bg-canvas: #f4f7f5;
+      --bg-surface: #ffffff;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border-subtle: #dce5df;
+      --text-primary: #0c1f17;
+      --text-secondary: #3b5247;
+      --shadow-card: 0 1px 3px rgba(0, 56, 40, 0.05), 0 6px 16px rgba(0, 56, 40, 0.05);
+      --shadow-float: 0 20px 25px -5px rgba(0, 56, 40, 0.12), 0 8px 10px -6px rgba(0, 56, 40, 0.06);
+    }
+    .dark {
+      --bg-canvas: #07110d;
+      --bg-surface: #0e1d17;
+      --bg-glass: rgba(14, 29, 23, 0.88);
+      --border-subtle: #1b3329;
+      --text-primary: #f1f8f5;
+      --text-secondary: #bdd1c8;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Hind Siliguri', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .glass-panel { background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border-subtle); }
+    .surface-card { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); border-radius: 1rem; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .surface-card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-float); border-color: var(--brand-primary); }
+    .bg-brand { background-color: var(--brand-primary); }
+    .bg-brand:hover { background-color: var(--brand-primary-hover); }
+    .bg-brand-soft { background-color: var(--brand-primary-soft); }
+    .text-brand { color: var(--brand-primary); }
+    .text-crimson { color: var(--brand-crimson); }
+    .bg-crimson { background-color: var(--brand-crimson); }
+    .border-brand { border-color: var(--brand-primary); }
+    .ring-brand:focus { outline: none; box-shadow: 0 0 0 3px var(--brand-primary-soft); border-color: var(--brand-primary); }
+    .tap-target { min-height: 44px; min-width: 44px; }
+    [x-cloak] { display: none !important; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton { background: linear-gradient(90deg, rgba(0,106,78,0.08) 25%, rgba(0,106,78,0.18) 50%, rgba(0,106,78,0.08) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite linear; border-radius: 0.5rem; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: fixed; left: 0; top: 0; margin: 0; padding: 0; background: #fff !important; color: #000 !important; }
+      body.print-58mm #print-area { width: 58mm; font-size: 10px; padding: 2mm; }
+      body.print-80mm #print-area { width: 80mm; font-size: 12px; padding: 4mm; }
+      body.print-a4 #print-area { width: 210mm; min-height: 297mm; font-size: 13px; padding: 15mm; }
+    }
+  </style>
 
-html {
-  scroll-padding-top: 5rem;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Instrument Sans', system-ui, sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-  position: relative;
-}
-
-/* Vibrant ambient background glow blobs */
-.bg-glow-1 {
-  position: fixed;
-  top: -120px;
-  left: -100px;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-.bg-glow-2 {
-  position: fixed;
-  top: 25%;
-  right: -120px;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.14) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-h1, h2, h3, .disp {
-  font-family: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-}
-
-.mono {
-  font-family: 'DM Mono', ui-monospace, monospace;
-}
-
-.grad-text {
-  background: var(--grad-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  border-color: var(--brand);
-  box-shadow: 0 20px 35px -12px rgba(99, 102, 241, 0.18);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  border-radius: 0.85rem;
-  padding: 0.85rem 1.35rem;
-  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-  cursor: pointer;
-}
-
-.btn:focus-visible, a:focus-visible, button:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-}
-
-.btn-primary {
-  background: var(--grad-main);
-  color: #FFFFFF;
-  box-shadow: 0 8px 20px -4px rgba(168, 85, 247, 0.45);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -4px rgba(168, 85, 247, 0.6);
-}
-
-.btn-ghost {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.btn-ghost:hover {
-  border-color: var(--brand);
-  background: var(--soft);
-}
-
-.receipt {
-  background: #FFFFFF;
-  color: #0F172A;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.8rem;
-  border-radius: 0.75rem 0.75rem 0 0;
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.14);
-  -webkit-mask: radial-gradient(circle 6px at 6px 100%, #0000 98%, #000) 0 100%/12px 100% repeat-x;
-  mask: radial-gradient(circle 6px at 6px 100%, #0000 98%, #000) 0 100%/12px 100% repeat-x;
-  padding-bottom: 1.35rem;
-}
-
-.prod {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 0.85rem;
-  padding: 0.65rem 0.75rem;
-  text-align: left;
-  transition: all 0.18s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.prod:hover {
-  border-color: var(--brand);
-  background: var(--soft);
-  transform: translateY(-2px);
-}
-
-.prod:active {
-  transform: scale(0.97);
-}
-
-.scanline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #22D3EE, #EC4899, transparent);
-  box-shadow: 0 0 14px #22D3EE, 0 0 24px #EC4899;
-  top: 10%;
-  animation: scan 2s ease-in-out infinite alternate;
-}
-
-@keyframes scan {
-  to { top: 88%; }
-}
-
-@keyframes feed {
-  from { transform: translateY(-14px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-
-.feed {
-  animation: feed 0.3s ease-out;
-}
-
-.dept-pill {
-  transition: all 0.2s ease;
-}
-.dept-pill:hover {
-  transform: translateY(-2px) scale(1.03);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scanline, .feed { animation: none; }
-  html { scroll-behavior: auto; }
-}
-</style>
+  <!-- Core CDN Libraries (Icons, Charts, QR/Barcode, Alpine.js) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 </head>
-<body>
 
-<div class="bg-glow-1" aria-hidden="true"></div>
-<div class="bg-glow-2" aria-hidden="true"></div>
+<body
+  x-data="appShell()"
+  x-init="initApp()"
+  :class="{ 'dark': darkMode, ['print-' + printFormat]: true }"
+  @keydown.window="handleGlobalShortcuts($event)"
+  class="min-h-screen flex flex-col lg:flex-row selection:bg-[#006a4e] selection:text-white"
+>
 
-<!-- HEADER -->
-<header class="sticky top-0 z-40 backdrop-blur-md" style="background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)">
-  <div class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between">
-    <a href="#top" class="disp text-lg sm:text-xl font-extrabold flex items-center gap-2.5">
-      <!-- Custom High Tech Super Shop V1.0 Vector Logo -->
-      <span class="grid place-items-center w-10 h-10 rounded-xl bg-white dark:bg-slate-900 shadow-md p-0.5 shrink-0">
-        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="htLogoGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#06B6D4"/>
-              <stop offset="50%" stop-color="#6366F1"/>
-              <stop offset="100%" stop-color="#EC4899"/>
-            </linearGradient>
-            <linearGradient id="htArrowGrad" x1="16" y1="42" x2="52" y2="16" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#A855F7"/>
-              <stop offset="60%" stop-color="#3B82F6"/>
-              <stop offset="100%" stop-color="#06B6D4"/>
-            </linearGradient>
-          </defs>
-          <!-- Outer Gradient Rounded Squircle -->
-          <rect x="4" y="4" width="56" height="56" rx="15" stroke="url(#htLogoGrad)" stroke-width="4.5"/>
-          <!-- Shopping Cart Body -->
-          <path d="M15 20H20.5L24.5 36.5C24.9 38.1 26.3 39.2 28 39.2H42.5C44.1 39.2 45.5 38.2 46 36.7L49.5 25.5H22.2" stroke="url(#htLogoGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Cart Wheels -->
-          <circle cx="27.5" cy="45.5" r="2.8" stroke="url(#htLogoGrad)" stroke-width="2.8"/>
-          <circle cx="41.5" cy="45.5" r="2.8" stroke="url(#htLogoGrad)" stroke-width="2.8"/>
-          <!-- Dynamic Upward Growth Swoop Arrow -->
-          <path d="M18 37C24 41.5 36 35 48.5 19.5" stroke="url(#htArrowGrad)" stroke-width="3.8" stroke-linecap="round"/>
-          <path d="M41.5 19H49.2V26.7" stroke="url(#htArrowGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span>High Tech Super Shop <span class="text-xs font-bold px-2 py-0.5 rounded-full align-middle ml-1" style="background:var(--soft);color:var(--brand)">V1.0</span></span>
-    </a>
-    <nav class="hidden md:flex gap-8 text-sm font-semibold muted" aria-label="Main">
-      <a href="#features" class="hover:text-[var(--brand)] transition-colors">Features</a>
-      <a href="#flow" class="hover:text-[var(--brand)] transition-colors">How it works</a>
-      <a href="#departments" class="hover:text-[var(--brand)] transition-colors">Departments</a>
-    </nav>
-    <div class="flex items-center gap-2">
-      <button id="theme" class="btn btn-ghost !px-3 !py-2" aria-label="Toggle light or dark mode" title="Switch Theme">◐</button>
-      <a href="#demo" class="btn btn-primary !py-2 text-sm">Live POS Demo</a>
-    </div>
-  </div>
-</header>
+  <!-- ========================================================================
+       0. ADMIN AUTHENTICATION LOGIN GATE (id = admin, password = admin)
+       ======================================================================== -->
+  <div
+    x-show="!isAuthenticated"
+    x-cloak
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04140e]/90 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Admin Login Screen"
+  >
+    <div class="w-full max-w-md surface-card p-6 sm:p-8 space-y-6 shadow-2xl border border-[#006a4e]/30 relative">
+      <!-- Top-Right Language Switcher on Login Screen -->
+      <button
+        type="button"
+        @click="toggleLanguage()"
+        class="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#006a4e]/30 bg-brand-soft text-brand text-xs font-bold hover:bg-brand hover:text-white transition"
+        title="ভাষা পরিবর্তন করুন / Switch Language"
+      >
+        <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+        <span x-text="lang === 'bn' ? 'English' : 'বাংলা'"></span>
+      </button>
 
-<main id="top">
-<!-- HERO -->
-<section class="mx-auto max-w-6xl px-5 pt-12 pb-20 grid lg:grid-cols-2 gap-12 items-center">
-  <div>
-    <div class="mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold border" style="background:var(--soft);border-color:color-mix(in srgb, var(--brand) 30%, transparent);color:var(--brand)">
-      <span class="w-2 h-2 rounded-full animate-pulse" style="background:var(--brand-2)"></span>
-      Next-Gen POS, Stock & BDT Billing System
-    </div>
-    <h1 class="text-4xl sm:text-6xl font-extrabold">
-      Smart retail control for <span class="grad-text">High Tech Super Shop.</span>
-    </h1>
-    <p class="mt-6 text-lg muted max-w-lg">
-      High Tech Super Shop V1.0 brings lightning-fast barcode billing in BDT, instant coupon validation, and real-time inventory sync to every counter.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#demo" class="btn btn-primary">Scan your first item</a>
-      <a href="#features" class="btn btn-ghost">Explore V1.0 features</a>
-    </div>
-    <div class="mt-7 flex flex-wrap items-center gap-4 text-sm muted">
-      <span class="flex items-center gap-1.5"><span class="text-emerald-500 font-bold">✓</span> Instant BDT (৳) VAT & Billing</span>
-      <span class="flex items-center gap-1.5"><span class="text-pink-500 font-bold">✓</span> Zero Installation</span>
-    </div>
-  </div>
-
-  <!-- LIVE POS DEMO -->
-  <div id="demo" class="card rounded-3xl p-4 sm:p-6 shadow-2xl relative overflow-hidden">
-    <div class="absolute top-0 left-0 right-0 h-1.5" style="background:var(--grad-main)"></div>
-    <div class="flex items-center justify-between mb-3 pt-1">
-      <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md" style="background:var(--soft);color:var(--brand)">Interactive Counter Terminal</span>
-      <span class="mono text-xs muted">Currency: BDT (৳)</span>
-    </div>
-
-    <div class="grid sm:grid-cols-[1fr_1.08fr] gap-4">
-      <div>
-        <div class="relative rounded-2xl overflow-hidden h-40 grid place-items-center border border-slate-700" style="background:linear-gradient(145deg, #0F172A, #1E1B4B)">
-          <div class="absolute inset-5 rounded-xl border-2 border-dashed" style="border-color:#22D3EE"></div>
-          <div class="text-center z-10 px-3">
-            <span class="mono text-xs block font-medium text-cyan-300">READY TO SCAN</span>
-            <span class="text-[11px] text-slate-300 mt-1 block">Tap any item below to simulate scan</span>
-          </div>
-          <div class="scanline" aria-hidden="true"></div>
+      <div class="text-center space-y-2.5 pt-2">
+        <!-- Custom Bangladeshi Logo linked from images/bangla-mart-logo.svg -->
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#006a4e] to-[#004633] text-white flex items-center justify-center mx-auto shadow-lg ring-4 ring-[#f42a41]/25 overflow-hidden">
+          <img
+            src="./images/bangla-mart-logo.svg"
+            alt="বাংলা মার্ট লোগো"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" viewBox="0 0 64 64" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 4L58 32L32 60L6 32L32 4Z" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3 2" />
+            <circle cx="32" cy="27" r="12" fill="#f42a41" />
+            <path d="M18 33H46L43 47C42.6 48.7 41.1 50 39.3 50H24.7C22.9 50 21.4 48.7 21 47L18 33Z" fill="#ffffff" fill-opacity="0.95" />
+            <path d="M24 33V27C24 22.6 27.6 19 32 19C36.4 19 40 22.6 40 27V33" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <path d="M22 41C25 39.5 28 42.5 32 41C36 39.5 39 42.5 42 41" stroke="#006a4e" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
         </div>
-        <p class="mt-3.5 mb-2 text-sm font-bold flex items-center justify-between">
-          <span>Quick-Scan Products</span>
-          <span class="text-xs font-normal muted">+ Add to bill</span>
-        </p>
-        <div class="grid grid-cols-2 gap-2" id="products"></div>
-        <button id="coupon" class="mt-3 w-full btn !py-2.5 text-sm font-bold text-white shadow-md" style="background:var(--grad-amber)">
-          🎟️ Apply Coupon SAVE10 (10% Off)
+
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand">
+            <span x-text="lang === 'bn' ? 'বাংলা মার্ট' : 'বাংলা মার্ট (Bangla Mart)'"></span>
+          </h1>
+          <!-- Short Funny & Attractive Bengali Tagline -->
+          <p class="mt-1 inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold">
+            “<span x-text="lang === 'bn' ? 'দরদাম ছাড়াই সেরা বাজার, ঘরের দোরগোড়ায় হাসি হাজার!' : 'দরদাম ছাড়াই সেরা বাজার, ঘরের দোরগোড়ায় হাসি হাজার! (Zero haggling, 1000 smiles at your door!)'"></span>”
+          </p>
+        </div>
+      </div>
+
+      <form @submit.prevent="submitCredentialLogin()" class="space-y-4">
+        <div>
+          <label for="admin-login-id" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" x-text="t('loginIdLabel')">
+            অ্যাডমিন আইডি / Admin ID
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
+            <input
+              id="admin-login-id"
+              type="text"
+              x-model="authForm.username"
+              required
+              autocomplete="username"
+              placeholder="admin"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium ring-brand"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="admin-login-pass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" x-text="t('passwordLabel')">
+            পাসওয়ার্ড / Password
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i data-lucide="key-round" class="w-4 h-4"></i>
+            </span>
+            <input
+              id="admin-login-pass"
+              :type="authForm.showPass ? 'text' : 'password'"
+              x-model="authForm.password"
+              required
+              autocomplete="current-password"
+              placeholder="admin"
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium ring-brand"
+            />
+            <button
+              type="button"
+              @click="authForm.showPass = !authForm.showPass"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
+              aria-label="Toggle password visibility"
+            >
+              <i :data-lucide="authForm.showPass ? 'eye-off' : 'eye'" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div x-show="authForm.error" class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-medium text-rose-600 dark:text-rose-400 flex items-center gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span x-text="authForm.error"></span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-brand text-white text-sm font-bold shadow-md hover:opacity-95 transition tap-target flex items-center justify-center gap-2"
+        >
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span x-text="t('signInBtn')">কন্ট্রোল প্যানেলে প্রবেশ করুন</span>
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+        <span>ID / Pass: <strong class="font-mono-num text-brand">admin / admin</strong></span>
+        <button
+          type="button"
+          @click="authForm.username = 'admin'; authForm.password = 'admin'; submitCredentialLogin()"
+          class="text-[#f42a41] font-bold hover:underline"
+          x-text="lang === 'bn' ? 'এক ক্লিকে প্রবেশ →' : 'Quick Fill & Enter →'"
+        >
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       1. DESKTOP COLLAPSIBLE SIDEBAR (Bangladeshi Bottle Green & Crimson Theme)
+    <!-- Brand Header with Logo linked from images/bangla-mart-logo.svg -->
+    <div class="h-20 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-[#006a4e]/8 to-transparent">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#006a4e] to-[#004633] text-white flex items-center justify-center shrink-0 shadow-md ring-2 ring-[#f42a41]/40 overflow-hidden">
+          <img
+            src="./images/bangla-mart-logo.svg"
+            alt="বাংলা মার্ট লোগো"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 4L58 32L32 60L6 32L32 4Z" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3 2" />
+            <circle cx="32" cy="27" r="12" fill="#f42a41" />
+            <path d="M18 33H46L43 47C42.6 48.7 41.1 50 39.3 50H24.7C22.9 50 21.4 48.7 21 47L18 33Z" fill="#ffffff" />
+            <path d="M24 33V27C24 22.6 27.6 19 32 19C36.4 19 40 22.6 40 27V33" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <path d="M22 41C25 39.5 28 42.5 32 41C36 39.5 39 42.5 42 41" stroke="#006a4e" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div x-show="!sidebarCollapsed" x-transition.opacity class="truncate">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-lg tracking-tight text-brand leading-tight">বাংলা মার্ট</span>
+            <span class="px-1.5 py-0.2 rounded bg-[#f42a41]/15 text-[#f42a41] text-[10px] font-bold">BD</span>
+          </div>
+          <span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 block truncate" title="দরদাম ছাড়াই সেরা বাজার, ঘরের দোরগোড়ায় হাসি হাজার!">
+            দরদাম ছাড়াই সেরা বাজার!
+          </span>
+        </div>
+      </div>
+      <button
+        @click="sidebarCollapsed = !sidebarCollapsed"
+        class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+        title="Toggle Sidebar"
+      >
+        <i :data-lucide="sidebarCollapsed ? 'panel-left-open' : 'panel-left-close'" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Groups -->
+    <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-5">
+      <template x-for="group in navGroups" :key="group.labelEn">
+        <div>
+          <p
+            x-show="!sidebarCollapsed"
+            class="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500"
+            x-text="lang === 'bn' ? group.labelBn : group.labelEn"
+          ></p>
+          <div class="space-y-1">
+            <template x-for="item in group.items" :key="item.id">
+              <button
+                x-show="canAccess(item.roles)"
+                @click="navigate(item.id)"
+                :class="activeTab === item.id
+                  ? 'bg-brand text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-[#006a4e]/10 dark:hover:bg-slate-800/80'"
+                class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all tap-target group relative"
+                :aria-current="activeTab === item.id ? 'page' : false"
+              >
+                <i :data-lucide="item.icon" class="w-5 h-5 shrink-0"></i>
+                <span x-show="!sidebarCollapsed" class="truncate flex-1 text-left" x-text="lang === 'bn' ? item.labelBn : item.labelEn"></span>
+                <span
+                  x-show="!sidebarCollapsed && item.badge"
+                  class="px-2 py-0.5 text-[10px] font-bold rounded-full"
+                  :class="activeTab === item.id ? 'bg-[#f42a41] text-white' : 'bg-[#f42a41]/15 text-[#f42a41]'"
+                  x-text="item.badge"
+                ></span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </template>
+    </nav>
+
+    <!-- Active Staff Card Footer -->
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+        <div class="w-9 h-9 rounded-full bg-brand text-white font-bold flex items-center justify-center shrink-0 text-sm ring-2 ring-[#f42a41]/40" x-text="currentUser.initials">
+          AB
+        </div>
+        <div x-show="!sidebarCollapsed" class="min-w-0 flex-1">
+          <p class="text-xs font-bold truncate" x-text="currentUser.name">Avijit Biswas</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+            <span x-text="currentUser.role">Admin</span>
+          </p>
+        </div>
+        <button
+          x-show="!sidebarCollapsed"
+          @click="openRoleSwitcher()"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700 transition"
+          title="Switch Staff / Role"
+        >
+          <i data-lucide="repeat" class="w-4 h-4"></i>
+        </button>
+        <button
+          x-show="!sidebarCollapsed"
+          @click="logoutAdmin()"
+          class="p-1.5 rounded-lg text-[#f42a41] hover:bg-[#f42a41]/10 transition"
+          title="Lock & Sign Out"
+        >
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+      <!-- Left: Mobile Logo from images/bangla-mart-logo.svg + Page Title & Tagline -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="lg:hidden w-10 h-10 rounded-xl bg-gradient-to-br from-[#006a4e] to-[#004633] text-white flex items-center justify-center shrink-0 ring-2 ring-[#f42a41]/40 overflow-hidden">
+          <img
+            src="./images/bangla-mart-logo.svg"
+            alt="বাংলা মার্ট লোগো"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="27" r="12" fill="#f42a41" />
+            <path d="M18 33H46L43 47C42.6 48.7 41.1 50 39.3 50H24.7C22.9 50 21.4 48.7 21 47L18 33Z" fill="#ffffff" />
+            <path d="M24 33V27C24 22.6 27.6 19 32 19C36.4 19 40 22.6 40 27V33" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate" x-text="currentPageTitle">সেলস নেভিগেটর</h1>
+            <span class="hidden xl:inline-block px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold">
+              “দরদাম ছাড়াই সেরা বাজার, ঘরের দোরগোড়ায় হাসি হাজার!”
+            </span>
+          </div>
+          <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate" x-text="currentPageSubtitle"></p>
+        </div>
+      </div>
+
+      <!-- Right: Language Toggle (বাংলা / EN), Quick POS, Theme & Lock -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Bilingual Switcher Button (বাংলা / English) -->
+        <button
+          @click="toggleLanguage()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#006a4e]/35 bg-brand-soft text-brand hover:bg-brand hover:text-white text-xs font-extrabold transition tap-target shadow-2xs"
+          aria-label="Change Language between Bengali and English"
+          title="ভাষা পরিবর্তন করুন (বাংলা / English)"
+        >
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span x-text="lang === 'bn' ? 'বাংলা | EN' : 'EN | বাংলা'"></span>
+        </button>
+
+        <!-- Fast POS Launch Button -->
+        <button
+          x-show="activeTab !== 'pos'"
+          @click="navigate('pos')"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand text-white text-xs sm:text-sm font-bold shadow-sm transition tap-target"
+        >
+          <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+          <span x-text="lang === 'bn' ? 'ক্যাশ কাউন্টার (POS)' : 'Open POS'"></span>
+        </button>
+
+        <!-- Theme Mode Toggle -->
+        <button
+          @click="toggleDarkMode()"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand transition tap-target"
+          aria-label="Toggle Light/Dark Theme"
+          title="Toggle Theme"
+        >
+          <i :data-lucide="darkMode ? 'sun' : 'moon'" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Lock / Logout Button -->
+        <button
+          @click="logoutAdmin()"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[#f42a41] hover:border-[#f42a41] transition tap-target"
+          aria-label="Sign Out"
+          title="Lock & Sign Out"
+        >
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Viewport -->
+    <main class="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto">
+
+      <!-- Skeleton Loading State (Shown briefly while IndexedDB initializes) -->
+      <div x-show="isLoading" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-card p-5 space-y-3">
+            <div class="skeleton h-4 w-24"></div>
+            <div class="skeleton h-8 w-36"></div>
+            <div class="skeleton h-3 w-20"></div>
+          </div>
+          <div class="surface-card p-5 space-y-3">
+            <div class="skeleton h-4 w-24"></div>
+            <div class="skeleton h-8 w-36"></div>
+            <div class="skeleton h-3 w-20"></div>
+          </div>
+          <div class="surface-card p-5 space-y-3">
+            <div class="skeleton h-4 w-24"></div>
+            <div class="skeleton h-8 w-36"></div>
+            <div class="skeleton h-3 w-20"></div>
+          </div>
+          <div class="surface-card p-5 space-y-3">
+            <div class="skeleton h-4 w-24"></div>
+            <div class="skeleton h-8 w-36"></div>
+            <div class="skeleton h-3 w-20"></div>
+          </div>
+        </div>
+        <div class="surface-card p-6 h-80 skeleton"></div>
+      </div>
+
+      <!-- ====================================================================
+           VIEW A: GRAPH & TABLE SALES NAVIGATOR DASHBOARD
+           ==================================================================== -->
+      <div x-show="!isLoading && activeTab === 'dashboard'" x-cloak class="space-y-6">
+
+        <!-- Dashboard Filter & Channel Toolbar -->
+        <div class="surface-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1" x-text="t('salesChannelLabel')">বিক্রয় মাধ্যম:</span>
+            <template x-for="ch in ['All', 'POS In-Store', 'Online Delivery']" :key="ch">
+              <button
+                @click="dashboardFilter.channel = ch; $nextTick(() => renderDashboardCharts())"
+                :class="dashboardFilter.channel === ch ? 'bg-brand text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold transition"
+                x-text="translateChannel(ch)"
+              ></button>
+            </template>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              x-model="dashboardFilter.department"
+              @change="$nextTick(() => renderDashboardCharts())"
+              class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold ring-brand"
+              aria-label="Filter by Department"
+            >
+              <option value="All" x-text="lang === 'bn' ? 'সকল ২০টি ক্যাটাগরি' : 'All 20 Categories'"></option>
+              <template x-for="cat in categoryList" :key="cat">
+                <option :value="cat" x-text="cat"></option>
+              </template>
+            </select>
+
+            <button
+              @click="navigate('orders')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f42a41]/10 text-[#f42a41] border border-[#f42a41]/25 text-xs font-bold hover:bg-[#f42a41]/20 transition"
+            >
+              <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+              <span x-text="activeDeliveriesCount + (lang === 'bn' ? ' টি চলমান ডেলিভারি' : ' Active Deliveries')"></span>
+            </button>
+
+            <button
+              @click="resetDemoWorkspace()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-brand transition"
+            >
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span x-text="lang === 'bn' ? 'ডেমো রিসেট' : 'Reset Demo Data'"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Live KPI Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="surface-card p-5 space-y-2 border-l-4 border-l-[#006a4e]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" x-text="t('kpiGrossSales')">মোট বিক্রি (POS + অনলাইন)</span>
+              <div class="w-9 h-9 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
+                <i data-lucide="banknote" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p class="text-2xl font-extrabold font-mono-num tracking-tight" x-text="formatMoney(dashboardMetrics.totalRevenue)"></p>
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+              <span x-text="dashboardMetrics.totalOrders + (lang === 'bn' ? ' টি মোট অর্ডার' : ' total orders (POS + Online)')"></span>
+            </p>
+          </div>
+
+          <div class="surface-card p-5 space-y-2 border-l-4 border-l-emerald-500">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" x-text="t('kpiNetProfit')">নিট মুনাফা</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p class="text-2xl font-extrabold font-mono-num tracking-tight" x-text="formatMoney(dashboardMetrics.totalProfit)"></p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <span x-text="lang === 'bn' ? 'গড় লাভের হার: ' : 'Avg Margin: '"></span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400" x-text="dashboardMetrics.marginPct + '%'"></span>
+            </p>
+          </div>
+
+          <div class="surface-card p-5 space-y-2 border-l-4 border-l-[#f42a41]">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" x-text="t('kpiOnlineRev')">অনলাইন হোম ডেলিভারি আয়</span>
+              <div class="w-9 h-9 rounded-xl bg-[#f42a41]/10 text-[#f42a41] flex items-center justify-center">
+                <i data-lucide="package-check" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p class="text-2xl font-extrabold font-mono-num tracking-tight" x-text="formatMoney(dashboardMetrics.onlineRevenue)"></p>
+            <p class="text-xs text-amber-600 dark:text-amber-400 font-medium" x-text="dashboardMetrics.codPendingCount + (lang === 'bn' ? ' টি ক্যাশ অন ডেলিভারি বাকি' : ' COD payments pending')"></p>
+          </div>
+
+          <div class="surface-card p-5 space-y-2 border-l-4 border-l-amber-500">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" x-text="t('kpiInventory')">মজুদ পণ্য (৫০০ আইটেম)</span>
+              <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p class="text-2xl font-extrabold font-mono-num tracking-tight" x-text="products.length + ' SKUs'"></p>
+            <p class="text-xs text-[#f42a41] font-medium" x-text="lowStockProducts.length + (lang === 'bn' ? ' টি পণ্যের স্টক কম' : ' items below reorder level')"></p>
+          </div>
+        </div>
+
+        <!-- Visual Analytics Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Revenue & Profit Trend Graph -->
+          <div class="surface-card p-5 lg:col-span-2 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold">Sales &amp; Profit Trajectory</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Daily revenue vs net margin across POS &amp; Online channels</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-brand-soft text-brand text-xs font-semibold">Live Chart</span>
+            </div>
+            <div class="relative h-64 w-full">
+              <canvas id="salesTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Department Revenue Distribution Doughnut -->
+          <div class="surface-card p-5 flex flex-col justify-between">
+            <div class="mb-4">
+              <h3 class="text-base font-bold">Sales by Department</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Category revenue share breakdown</p>
+            </div>
+            <div class="relative h-64 w-full flex items-center justify-center">
+              <canvas id="deptShareChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Table-Based Sales Navigator -->
+        <div class="surface-card overflow-hidden">
+          <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold">Unified Sales Navigator (POS + Online Orders)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Search invoices, filter by payment/delivery status, and inspect line items</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+                <input
+                  type="text"
+                  x-model="dashboardFilter.search"
+                  placeholder="Invoice #, customer, SKU..."
+                  class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium ring-brand w-56"
+                />
+              </div>
+              <select
+                x-model="dashboardFilter.sortBy"
+                class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold ring-brand"
+              >
+                <option value="newest">Newest First</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70 dark:bg-slate-800/40">
+                  <th class="py-3 px-4">Order / Invoice</th>
+                  <th class="py-3 px-4">Channel</th>
+                  <th class="py-3 px-4">Customer</th>
+                  <th class="py-3 px-4">Items</th>
+                  <th class="py-3 px-4">Payment</th>
+                  <th class="py-3 px-4">Fulfillment / Delivery</th>
+                  <th class="py-3 px-4 text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                <template x-for="row in filteredNavigatorRows" :key="row.id">
+                  <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-4 font-mono-num font-bold text-brand" x-text="row.refNumber"></td>
+                    <td class="py-3.5 px-4">
+                      <span
+                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                        :class="row.channel === 'Online Delivery'
+                          ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400'
+                          : 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'"
+                      >
+                        <i :data-lucide="row.channel === 'Online Delivery' ? 'globe' : 'store'" class="w-3 h-3"></i>
+                        <span x-text="row.channel"></span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 font-medium" x-text="row.customerName"></td>
+                    <td class="py-3.5 px-4 text-slate-500 dark:text-slate-400" x-text="row.itemSummary"></td>
+                    <td class="py-3.5 px-4">
+                      <div class="flex flex-col">
+                        <span class="font-medium text-xs" x-text="row.paymentMethod"></span>
+                        <span
+                          class="text-[11px] font-semibold"
+                          :class="row.paymentStatus === 'Paid' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'"
+                          x-text="row.paymentStatus"
+                        ></span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                        :class="{
+                          'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400': row.fulfillmentStatus === 'Delivered' || row.fulfillmentStatus === 'Completed',
+                          'bg-sky-500/15 text-sky-600 dark:text-sky-400': row.fulfillmentStatus === 'Out for Delivery' || row.fulfillmentStatus === 'Shipped',
+                          'bg-amber-500/15 text-amber-600 dark:text-amber-400': row.fulfillmentStatus === 'Packed' || row.fulfillmentStatus === 'Order Placed'
+                        }"
+                        x-text="row.fulfillmentStatus"
+                      ></span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right font-mono-num font-bold" x-text="formatMoney(row.grandTotal)"></td>
+                  </tr>
+                </template>
+                <tr x-show="filteredNavigatorRows.length === 0">
+                  <td colspan="7" class="py-10 text-center text-sm text-slate-400">
+                    No matching sales or online orders found for the selected filter.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           VIEW C: PRODUCTS & INVENTORY CATALOG (500 ITEMS / 20 CATEGORIES)
+           ==================================================================== -->
+      <div x-show="!isLoading && activeTab === 'inventory'" x-cloak class="space-y-6">
+
+        <!-- Catalog Filter, Search & Add Product Toolbar -->
+        <div class="surface-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </span>
+              <input
+                type="text"
+                x-model="inventoryFilter.search"
+                @input="inventoryFilter.page = 1"
+                placeholder="Search 500 items by title, SKU, brand..."
+                class="pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium ring-brand w-64"
+              />
+            </div>
+
+            <select
+              x-model="inventoryFilter.category"
+              @change="inventoryFilter.page = 1"
+              class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold ring-brand"
+            >
+              <option value="All">All 20 Categories (500 Items)</option>
+              <template x-for="cat in categoryList" :key="cat">
+                <option :value="cat" x-text="cat"></option>
+              </template>
+            </select>
+
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer">
+              <input type="checkbox" x-model="inventoryFilter.lowStockOnly" @change="inventoryFilter.page = 1" class="rounded text-brand" />
+              <span>Low Stock Only</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono-num text-slate-500">
+              Showing <strong x-text="filteredProducts.length"></strong> items
+            </span>
+            <button
+              @click="openAddProductModal()"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold shadow-sm hover:opacity-95 transition tap-target"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Product</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 20-Category Quick Pill Scroller -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button
+            @click="inventoryFilter.category = 'All'; inventoryFilter.page = 1"
+            :class="inventoryFilter.category === 'All' ? 'bg-brand text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition"
+          >
+            সব ২০টি ক্যাটাগরি (All 500)
+          </button>
+          <template x-for="cat in categoryList" :key="cat">
+            <button
+              @click="inventoryFilter.category = cat; inventoryFilter.page = 1"
+              :class="inventoryFilter.category === cat ? 'bg-brand text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'"
+              class="px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition"
+              x-text="cat"
+            ></button>
+          </template>
+        </div>
+
+        <!-- Paginated 500-Product Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <template x-for="prod in paginatedProducts" :key="prod.id">
+            <div class="surface-card surface-card-hover p-4 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <!-- Dual Photo Strip (Minimum 2 Real Photos Visible) -->
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60">
+                    <img
+                      :src="(prod.images && prod.images[0]) || prod.image"
+                      :alt="prod.title || prod.name"
+                      onerror="this.onerror=null;this.src='https://placehold.co/400x400/006a4e/ffffff?text=Bangla+Mart+1';"
+                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/75 text-white text-[10px] font-semibold">ছবি ১</span>
+                  </div>
+                  <div class="relative aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60">
+                    <img
+                      :src="(prod.images && prod.images[1]) || prod.image"
+                      :alt="(prod.title || prod.name) + ' angle 2'"
+                      onerror="this.onerror=null;this.src='https://placehold.co/400x400/f42a41/ffffff?text=Bangla+Mart+2';"
+                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/75 text-white text-[10px] font-semibold">ছবি ২</span>
+                  </div>
+                </div>
+
+                <!-- SKU, Category & Stock Badge -->
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-mono-num font-bold text-brand" x-text="prod.sku"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium truncate max-w-[160px]" x-text="prod.department"></span>
+                  <span
+                    class="px-2 py-0.5 rounded-full font-bold"
+                    :class="prod.stock <= prod.reorderLevel ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'"
+                    x-text="prod.stock + ' পিস'"
+                  ></span>
+                </div>
+
+                <!-- Title, Variant Pill & Description -->
+                <div>
+                  <h3 class="font-bold text-sm leading-snug line-clamp-1" x-text="prod.title || prod.name"></h3>
+                  <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
+                      <i data-lucide="layers" class="w-3 h-3"></i>
+                      <span x-text="prod.variant || 'Standard'"></span>
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1" x-text="prod.description"></p>
+                </div>
+
+                <!-- What's in the Box & Shipping Summary -->
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60 space-y-1.5 text-[11px]">
+                  <div class="flex items-start gap-1.5">
+                    <i data-lucide="package-open" class="w-3.5 h-3.5 text-brand shrink-0 mt-0.5"></i>
+                    <p class="text-slate-600 dark:text-slate-300 line-clamp-1">
+                      <strong>বক্সে যা থাকছে:</strong> <span x-text="prod.whatsInTheBox || '১টি মূল পণ্য ও ম্যানুয়াল'"></span>
+                    </p>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                    <span class="flex items-center gap-1">
+                      <i data-lucide="truck" class="w-3.5 h-3.5 text-[#f42a41]"></i>
+                      <span>ডেলিভারি চার্জ:</span>
+                    </span>
+                    <strong
+                      class="font-mono-num"
+                      :class="(prod.shippingCost || 0) === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'"
+                      x-text="(prod.shippingCost || 0) === 0 ? 'ফ্রি ডেলিভারি (FREE)' : formatMoney(prod.shippingCost)"
+                    ></strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price & Inspect Details Button -->
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Retail Price</span>
+                  <span class="text-base font-extrabold font-mono-num" x-text="formatMoney(prod.price)"></span>
+                </div>
+                <button
+                  @click="inspectProductDetails(prod)"
+                  class="px-3.5 py-2 rounded-xl bg-brand-soft text-brand hover:bg-brand hover:text-white text-xs font-bold transition"
+                >
+                  View Full Specs &amp; Photos
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div class="surface-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <span class="text-slate-500">
+            Page <strong x-text="inventoryFilter.page"></strong> of <strong x-text="totalInventoryPages"></strong>
+            (<span x-text="filteredProducts.length"></span> matching products)
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              @click="if (inventoryFilter.page > 1) inventoryFilter.page--"
+              :disabled="inventoryFilter.page <= 1"
+              class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold disabled:opacity-40"
+            >
+              ← Previous
+            </button>
+            <button
+              @click="if (inventoryFilter.page < totalInventoryPages) inventoryFilter.page++"
+              :disabled="inventoryFilter.page >= totalInventoryPages"
+              class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold disabled:opacity-40"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           VIEW D: REMAINING MODULES PLACEHOLDER (Phases 4 - 6)
+           ==================================================================== -->
+      <div x-show="!isLoading && activeTab !== 'dashboard' && activeTab !== 'orders' && activeTab !== 'inventory'" x-cloak class="space-y-6">
+        <div class="surface-card p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-semibold">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+              <span>Ready for Next Build Phase</span>
+            </div>
+            <h2 class="text-2xl font-extrabold tracking-tight">
+              <span class="text-brand" x-text="currentPageTitle">Module</span> Workspace
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Your <strong>500-product catalog across 20 categories</strong> (with 2+ photos, descriptions, box contents &amp; shipping rates), Admin Login, Sales Navigator, and Online Delivery Tracking are all active! Reply <strong>"continue"</strong> to build the live POS Checkout &amp; QR/Barcode Scanner next.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button
+              @click="navigate('inventory')"
+              class="px-4 py-2.5 rounded-xl bg-brand text-white text-sm font-semibold shadow-sm transition tap-target"
+            >
+              Browse 500 Products
+            </button>
+            <button
+              @click="navigate('dashboard')"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand text-sm font-semibold transition tap-target"
+            >
+              Sales Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       6A. PRODUCT FULL DETAILS, MULTI-PHOTO GALLERY & BOX CONTENTS MODAL
+       ======================================================================== -->
+  <div
+    x-show="productDetailModal.open"
+    x-cloak
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div @click="productDetailModal.open = false" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-2xl surface-card p-6 space-y-5 z-10 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-brand-soft text-brand text-xs font-bold" x-text="productDetailModal.product?.department"></span>
+          <h3 class="text-lg font-extrabold mt-1" x-text="productDetailModal.product?.title || productDetailModal.product?.name"></h3>
+          <p class="text-xs font-mono-num text-slate-400" x-text="'SKU: ' + (productDetailModal.product?.sku || '') + ' • Barcode: ' + (productDetailModal.product?.barcode || '')"></p>
+        </div>
+        <button @click="productDetailModal.open = false" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="relative">
-        <div class="receipt px-4 pt-4 min-h-[23rem] flex flex-col border border-slate-200" id="receipt" aria-live="polite">
-          <div class="flex justify-center mb-1.5">
-            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="4" y="4" width="56" height="56" rx="15" stroke="url(#htLogoGrad)" stroke-width="4.5"/>
-              <path d="M15 20H20.5L24.5 36.5C24.9 38.1 26.3 39.2 28 39.2H42.5C44.1 39.2 45.5 38.2 46 36.7L49.5 25.5H22.2" stroke="url(#htLogoGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="27.5" cy="45.5" r="2.8" stroke="url(#htLogoGrad)" stroke-width="2.8"/>
-              <circle cx="41.5" cy="45.5" r="2.8" stroke="url(#htLogoGrad)" stroke-width="2.8"/>
-              <path d="M18 37C24 41.5 36 35 48.5 19.5" stroke="url(#htArrowGrad)" stroke-width="3.8" stroke-linecap="round"/>
-              <path d="M41.5 19H49.2V26.7" stroke="url(#htArrowGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Multi-Photo Gallery -->
+        <div class="space-y-2.5">
+          <div class="aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+            <img
+              :src="(productDetailModal.product?.images || [])[productDetailModal.activePhotoIdx] || productDetailModal.product?.image"
+              :alt="productDetailModal.product?.title"
+              class="w-full h-full object-cover"
+            />
           </div>
-          <div class="text-center font-bold tracking-tight text-slate-900">HIGH TECH SUPER SHOP V1.0</div>
-          <div class="text-center opacity-70 text-[.68rem]">Bill #HT-00418 · Counter 02 · BDT</div>
-          <hr class="my-2 border-dashed border-slate-300">
-          <ul id="lines" class="space-y-1.5 flex-1">
-            <li class="opacity-50 py-8 text-center text-xs">Cart is empty.<br>Tap a product to scan.</li>
-          </ul>
-          <hr class="my-2 border-dashed border-slate-300">
-          <div class="flex justify-between text-xs"><span>Subtotal</span><span id="sub">৳0.00</span></div>
-          <div class="flex justify-between text-xs font-medium" style="color:#D97706"><span>Discount (10%)</span><span id="disc">–৳0.00</span></div>
-          <div class="flex justify-between text-xs"><span>VAT (5%)</span><span id="tax">৳0.00</span></div>
-          <div class="flex justify-between font-bold text-base mt-1.5 pt-1.5 border-t border-slate-200 text-indigo-700">
-            <span>Net Total</span><span id="total">৳0.00</span>
+          <div class="grid grid-cols-3 gap-2">
+            <template x-for="(imgUrl, idx) in (productDetailModal.product?.images || [])" :key="idx">
+              <button
+                type="button"
+                @click="productDetailModal.activePhotoIdx = idx"
+                :class="productDetailModal.activePhotoIdx === idx ? 'ring-2 ring-indigo-500 border-indigo-500' : 'opacity-70 hover:opacity-100 border-slate-200 dark:border-slate-700'"
+                class="aspect-square rounded-xl overflow-hidden border bg-slate-100 dark:bg-slate-800 transition"
+              >
+                <img :src="imgUrl" class="w-full h-full object-cover" />
+              </button>
+            </template>
           </div>
         </div>
-        <div class="grid grid-cols-[1fr_auto] gap-2 mt-3">
-          <button id="print" class="btn btn-primary !py-2.5 text-sm">🖨️ Print BDT Bill</button>
-          <button id="clear" class="btn btn-ghost !py-2.5 !px-3 text-sm" title="Clear Cart" aria-label="Clear Cart">↺</button>
+
+        <!-- Specifications, Box Contents & Shipping -->
+        <div class="space-y-4 text-xs sm:text-sm">
+          <div class="flex items-baseline justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div>
+              <span class="text-xs text-slate-400 block">Selling Price</span>
+              <span class="text-2xl font-extrabold font-mono-num text-brand" x-text="formatMoney(productDetailModal.product?.price)"></span>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block">Shipping Cost</span>
+              <span
+                class="font-mono-num font-bold"
+                :class="(productDetailModal.product?.shippingCost || 0) === 0 ? 'text-emerald-600 dark:text-emerald-400' : ''"
+                x-text="(productDetailModal.product?.shippingCost || 0) === 0 ? 'FREE Express' : formatMoney(productDetailModal.product?.shippingCost)"
+              ></span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Description</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" x-text="productDetailModal.product?.description"></p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-brand flex items-center gap-1.5">
+              <i data-lucide="package-check" class="w-4 h-4"></i>
+              <span>বক্সে যা যা থাকছে (What's in the Box)</span>
+            </h4>
+            <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed" x-text="productDetailModal.product?.whatsInTheBox"></p>
+          </div>
+
+          <!-- Available Category Variants -->
+          <div x-show="productDetailModal.product?.variants?.length" class="space-y-1.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">উপলব্ধ ভ্যারিয়েন্ট (Available Variants)</h4>
+            <div class="flex flex-wrap gap-1.5">
+              <template x-for="v in (productDetailModal.product?.variants || [])" :key="v">
+                <button
+                  type="button"
+                  @click="productDetailModal.product.variant = v"
+                  :class="productDetailModal.product?.variant === v ? 'bg-brand text-white border-brand' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'"
+                  class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition"
+                  x-text="v"
+                ></button>
+              </template>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <span class="text-slate-400 block">Delivery ETA</span>
+              <strong x-text="productDetailModal.product?.estimatedDelivery || '2-3 Business Days'"></strong>
+            </div>
+            <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <span class="text-slate-400 block">Package Weight</span>
+              <strong class="font-mono-num" x-text="productDetailModal.product?.weight || '0.50 kg'"></strong>
+            </div>
+            <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 col-span-2">
+              <span class="text-slate-400 block">Warranty &amp; Guarantee</span>
+              <strong x-text="productDetailModal.product?.warranty || '12-Month Standard Warranty'"></strong>
+            </div>
+          </div>
         </div>
-        <p id="status" class="mt-2 text-xs font-medium text-center min-h-[1rem]" style="color:var(--brand)" role="status"></p>
       </div>
     </div>
   </div>
-</section>
 
-<!-- FEATURES -->
-<section id="features" class="mx-auto max-w-6xl px-5 py-20">
-  <div class="max-w-2xl">
-    <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--brand-2)">Power-Packed Suite</span>
-    <h2 class="mt-2 text-4xl sm:text-5xl font-extrabold">Built for modern super shops, from aisle to checkout.</h2>
-  </div>
-
-  <div class="mt-12 grid md:grid-cols-6 gap-5">
-    <article class="rounded-3xl p-8 md:col-span-4 text-white shadow-xl relative overflow-hidden" style="background:var(--grad-main)">
-      <div class="relative z-10">
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur-sm mb-4">Ultra-Fast POS</span>
-        <h3 class="text-3xl font-bold">Scan with any camera or laser gun</h3>
-        <p class="mt-3 max-w-md text-white/90">Use a smartphone, tablet, or USB barcode scanner. QR codes and EAN barcodes add BDT items to the bill instantly with crisp audio feedback.</p>
+  <!-- ========================================================================
+       6B. ADD NEW PRODUCT MODAL (WITH 2+ PHOTOS, DESCRIPTION, BOX & SHIPPING)
+       ======================================================================== -->
+  <div
+    x-show="addProductModal.open"
+    x-cloak
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div @click="addProductModal.open = false" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-xl surface-card p-6 space-y-4 z-10 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Add New Product to Catalog</h3>
+        <button @click="addProductModal.open = false" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
-    </article>
 
-    <article class="card card-hover rounded-3xl p-7 md:col-span-2 relative overflow-hidden">
-      <div class="w-11 h-11 rounded-2xl grid place-items-center text-white font-bold mb-4" style="background:var(--grad-amber)">%</div>
-      <h3 class="text-2xl font-bold">Smart promo coupons</h3>
-      <p class="mt-2.5 muted">Expiry dates, minimum BDT spend rules, and usage limits are validated automatically at checkout.</p>
-    </article>
+      <form @submit.prevent="saveNewProduct()" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Product Title *</label>
+            <input type="text" required x-model="addProductModal.title" placeholder="e.g. NovaSelect Pro Espresso Maker" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Category (20 Departments) *</label>
+            <select x-model="addProductModal.department" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand">
+              <template x-for="cat in categoryList" :key="cat">
+                <option :value="cat" x-text="cat"></option>
+              </template>
+            </select>
+          </div>
+        </div>
 
-    <article class="card card-hover rounded-3xl p-7 md:col-span-2">
-      <div class="w-11 h-11 rounded-2xl grid place-items-center text-white font-bold mb-4" style="background:var(--grad-emerald)">⚡</div>
-      <h3 class="text-2xl font-bold">Real-time stock sync</h3>
-      <p class="mt-2.5 muted">Every sale and return updates shelf stock immediately. Low-stock alerts notify managers before items run out.</p>
-    </article>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Product Description *</label>
+          <textarea rows="2" required x-model="addProductModal.description" placeholder="Detailed product specifications, materials, and highlights..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand"></textarea>
+        </div>
 
-    <article class="card card-hover rounded-3xl p-7 md:col-span-2">
-      <div class="w-11 h-11 rounded-2xl grid place-items-center text-white font-bold mb-4" style="background:var(--grad-cyan)">🧾</div>
-      <h3 class="text-2xl font-bold">Thermal & A4 receipts</h3>
-      <p class="mt-2.5 muted">Print 80mm or 58mm thermal POS slips in BDT, generate VAT invoices, or export clean PDFs.</p>
-    </article>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">What's in the Box *</label>
+          <input type="text" required x-model="addProductModal.whatsInTheBox" placeholder="1x Main Unit, 1x Power Cable, 1x User Manual, 1x Warranty Card" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+        </div>
 
-    <article class="card card-hover rounded-3xl p-7 md:col-span-2">
-      <div class="w-11 h-11 rounded-2xl grid place-items-center text-white font-bold mb-4" style="background:var(--grad-main)">🎨</div>
-      <h3 class="text-2xl font-bold">Day & night shift modes</h3>
-      <p class="mt-2.5 muted">Switch effortlessly between crisp daylight mode and eye-friendly dark mode for late evening shifts.</p>
-    </article>
-  </div>
-</section>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Photo 1 URL (Primary) *</label>
+            <input type="url" required x-model="addProductModal.photo1" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Photo 2 URL (Box / Angle 2) *</label>
+            <input type="url" required x-model="addProductModal.photo2" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+        </div>
 
-<!-- FLOW -->
-<section id="flow" class="py-20" style="background:var(--surface);border-block:1px solid var(--line)">
-  <div class="mx-auto max-w-6xl px-5">
-    <span class="text-xs font-bold uppercase tracking-widest" style="color:var(--brand-3)">Workflow</span>
-    <h2 class="mt-2 text-4xl sm:text-5xl font-extrabold max-w-xl">From shelf to receipt in four effortless steps.</h2>
-    <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <li class="p-6 rounded-2xl border" style="border-color:var(--line);background:var(--bg)">
-        <span class="disp text-5xl font-extrabold grad-text">01</span>
-        <h3 class="mt-3 text-xl font-bold">Scan Barcode</h3>
-        <p class="mt-2 muted text-sm">Point the scanner or camera at any product label to fetch its BDT price.</p>
-      </li>
-      <li class="p-6 rounded-2xl border" style="border-color:var(--line);background:var(--bg)">
-        <span class="disp text-5xl font-extrabold grad-text">02</span>
-        <h3 class="mt-3 text-xl font-bold">Apply Offers</h3>
-        <p class="mt-2 muted text-sm">Scan a loyalty card or tap a promo coupon like SAVE10 for instant discounts.</p>
-      </li>
-      <li class="p-6 rounded-2xl border" style="border-color:var(--line);background:var(--bg)">
-        <span class="disp text-5xl font-extrabold grad-text">03</span>
-        <h3 class="mt-3 text-xl font-bold">Collect BDT</h3>
-        <p class="mt-2 muted text-sm">Accept cash, mobile banking (bKash/Nagad), cards, or split payments.</p>
-      </li>
-      <li class="p-6 rounded-2xl border" style="border-color:var(--line);background:var(--bg)">
-        <span class="disp text-5xl font-extrabold grad-text">04</span>
-        <h3 class="mt-3 text-xl font-bold">Print Receipt</h3>
-        <p class="mt-2 muted text-sm">Hand over an itemized thermal bill complete with return verification code.</p>
-      </li>
-    </ol>
-  </div>
-</section>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Retail Price ($) *</label>
+            <input type="number" step="0.01" min="0.01" required x-model.number="addProductModal.price" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Shipping Cost ($)</label>
+            <input type="number" step="0.01" min="0" required x-model.number="addProductModal.shippingCost" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Initial Stock *</label>
+            <input type="number" min="1" required x-model.number="addProductModal.stock" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+        </div>
 
-<!-- DEPARTMENTS -->
-<section id="departments" class="mx-auto max-w-6xl px-5 py-20">
-  <h2 class="text-4xl sm:text-5xl font-extrabold max-w-2xl">One unified platform for every department.</h2>
-  <p class="mt-4 muted max-w-xl">Track daily BDT revenue, profit margins, and live inventory across all aisles side by side.</p>
-  <div class="mt-10 flex flex-wrap gap-3">
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#10B981,#059669)">🛒 Grocery & Staples</span>
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#6366F1,#4F46E5)">🎧 Smart Electronics</span>
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#EC4899,#DB2777)">👕 Fashion & Apparel</span>
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#F59E0B,#D97706)">🍳 Home & Kitchen</span>
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#8B5CF6,#7C3AED)">✨ Cosmetics & Care</span>
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#06B6D4,#0284C7)">🧸 Toys & Kids</span>
-    <span class="dept-pill rounded-full px-5 py-2.5 font-semibold text-sm text-white shadow-sm" style="background:linear-gradient(135deg,#F43F5E,#E11D48)">📚 Stationery</span>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="mx-auto max-w-6xl px-5 pb-20">
-  <div class="rounded-3xl p-10 sm:p-14 text-center text-white shadow-2xl relative overflow-hidden" style="background:linear-gradient(135deg, #0F172A 0%, #312E81 55%, #831843 100%)">
-    <div class="mx-auto mb-5 w-16 h-16 rounded-2xl bg-white p-1.5 shadow-xl grid place-items-center">
-      <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="4" y="4" width="56" height="56" rx="15" stroke="url(#htLogoGrad)" stroke-width="4.5"/>
-        <path d="M15 20H20.5L24.5 36.5C24.9 38.1 26.3 39.2 28 39.2H42.5C44.1 39.2 45.5 38.2 46 36.7L49.5 25.5H22.2" stroke="url(#htLogoGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="27.5" cy="45.5" r="2.8" stroke="url(#htLogoGrad)" stroke-width="2.8"/>
-        <circle cx="41.5" cy="45.5" r="2.8" stroke="url(#htLogoGrad)" stroke-width="2.8"/>
-        <path d="M18 37C24 41.5 36 35 48.5 19.5" stroke="url(#htArrowGrad)" stroke-width="3.8" stroke-linecap="round"/>
-        <path d="M41.5 19H49.2V26.7" stroke="url(#htArrowGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" @click="addProductModal.open = false" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand text-white font-bold shadow-sm">Save Product</button>
+        </div>
+      </form>
     </div>
-    <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-white/15 mb-4">HIGH TECH SUPER SHOP V1.0</span>
-    <h2 class="text-4xl sm:text-5xl font-extrabold">Upgrade your checkout counter today.</h2>
-    <p class="mt-4 text-slate-200 max-w-lg mx-auto">Preloaded with BDT demo products so you can test scanning, coupons, and receipt printing right now.</p>
-    <a href="#demo" class="btn btn-primary mt-8">Launch Live POS Demo</a>
   </div>
-</section>
-</main>
 
-<footer class="mx-auto max-w-6xl px-5 py-8 text-sm muted flex flex-wrap justify-between gap-2" style="border-top:1px solid var(--line)">
-  <span>© 2026 High Tech Super Shop V1.0</span>
-  <span>Modern POS, BDT Billing & Inventory Management.</span>
-</footer>
+  <!-- ========================================================================
+       6C. NEW ONLINE / HOME DELIVERY ORDER MODAL
+       ======================================================================== -->
+  <div
+    x-show="newOrderModal.open"
+    x-cloak
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div @click="newOrderModal.open = false" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-lg surface-card p-6 space-y-4 z-10 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Create Online / Home Delivery Order</h3>
+        <button @click="newOrderModal.open = false" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-<script>
-// Products priced in Bangladeshi Taka (BDT)
-const items = [
-  { n: 'Basmati Rice 5kg', p: 780, tag: 'Grocery' },
-  { n: 'Wireless Earbuds', p: 2450, tag: 'Tech' },
-  { n: 'Cotton Polo Shirt', p: 950, tag: 'Apparel' },
-  { n: 'Face Moisturiser', p: 1150, tag: 'Care' }
-];
+      <form @submit.prevent="saveNewOnlineOrder()" class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Customer Name *</label>
+            <input type="text" required x-model="newOrderModal.customerName" placeholder="e.g. Tanvir Ahmed" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Phone Number *</label>
+            <input type="text" required x-model="newOrderModal.phone" placeholder="+880 17XX-XXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+        </div>
 
-const cart = {};
-let couponOn = false;
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1">Shipping / Home Delivery Address *</label>
+          <input type="text" required x-model="newOrderModal.shippingAddress" placeholder="House, Road, Area, City" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+        </div>
 
-const $ = id => document.getElementById(id);
-const fmt = v => '৳' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Product Item *</label>
+            <select
+              x-model="newOrderModal.productId"
+              @change="const p = products.find(x => x.id === newOrderModal.productId); if (p) newOrderModal.shippingFee = p.shippingCost || 0;"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand"
+            >
+              <template x-for="p in products" :key="p.id">
+                <option :value="p.id" x-text="p.sku + ' — ' + (p.title || p.name) + ' (' + formatMoney(p.price) + ')'"></option>
+              </template>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Quantity &amp; Shipping Fee</label>
+            <div class="flex gap-2">
+              <input type="number" min="1" max="99" x-model.number="newOrderModal.qty" class="w-20 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+              <input type="number" min="0" step="0.5" x-model.number="newOrderModal.shippingFee" placeholder="Fee" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+            </div>
+          </div>
+        </div>
 
-// Render quick-scan product buttons
-$('products').innerHTML = items.map((it, i) => `
-  <button class="prod text-sm" data-i="${i}">
-    <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--brand)">${it.tag}</span>
-    <span class="block font-semibold leading-tight mt-0.5">${it.n}</span>
-    <span class="mono text-xs font-medium mt-1 block" style="color:var(--brand-2)">${fmt(it.p)}</span>
-  </button>
-`).join('');
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Courier / Rider Service</label>
+            <input type="text" x-model="newOrderModal.courierName" placeholder="NovaExpress Fleet" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 mb-1">Payment Status</label>
+            <select x-model="newOrderModal.paymentStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 ring-brand">
+              <option value="COD Pending">Cash on Delivery (COD Pending)</option>
+              <option value="Paid">Paid Online (Card / Mobile Wallet)</option>
+            </select>
+          </div>
+        </div>
 
-// Subtle POS scanner beep sound
-function beep() {
-  try {
-    const c = new (window.AudioContext || window.webkitAudioContext)();
-    const o = c.createOscillator();
-    const g = c.createGain();
-    o.frequency.value = 1150;
-    g.gain.value = 0.05;
-    o.connect(g);
-    g.connect(c.destination);
-    o.start();
-    o.stop(c.currentTime + 0.08);
-  } catch (e) {}
-}
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" @click="newOrderModal.open = false" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand text-white font-bold shadow-sm">Dispatch Online Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-// Render receipt lines and BDT totals
-function render() {
-  const keys = Object.keys(cart);
-  $('lines').innerHTML = keys.length
-    ? keys.map(k => `
-        <li class="flex justify-between feed text-xs">
-          <span><strong>${cart[k].q}×</strong> ${items[k].n}</span>
-          <span class="font-medium">${fmt(cart[k].q * items[k].p)}</span>
-        </li>
-      `).join('')
-    : '<li class="opacity-50 py-8 text-center text-xs">Cart is empty.<br>Tap a product to scan.</li>';
+  <!-- ========================================================================
+       6D. TRACKING TIMELINE LOG MODAL
+       ======================================================================== -->
+  <div
+    x-show="trackingModal.open"
+    x-cloak
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div @click="trackingModal.open = false" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md surface-card p-6 space-y-4 z-10 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold" x-text="'Shipment Tracking: ' + (trackingModal.order?.orderNumber || '')"></h3>
+          <p class="text-xs font-mono-num text-brand" x-text="(trackingModal.order?.trackingNumber || '') + ' • ' + (trackingModal.order?.courierName || '')"></p>
+        </div>
+        <button @click="trackingModal.open = false" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-  const sub = keys.reduce((s, k) => s + cart[k].q * items[k].p, 0);
-  const d = couponOn ? sub * 0.10 : 0;
-  const t = (sub - d) * 0.05; // 5% VAT
+      <div class="space-y-3 border-l-2 border-brand pl-4 ml-2 py-1">
+        <template x-for="(ev, i) in (trackingModal.order?.timeline || [])" :key="i">
+          <div class="relative">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand absolute -left-[21px] top-1"></span>
+            <p class="text-xs font-bold" x-text="ev.status"></p>
+            <p class="text-xs text-slate-500 dark:text-slate-400" x-text="ev.note"></p>
+            <p class="text-[10px] font-mono-num text-slate-400 mt-0.5" x-text="new Date(ev.time).toLocaleString()"></p>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
 
-  $('sub').textContent = fmt(sub);
-  $('disc').textContent = '–' + fmt(d);
-  $('tax').textContent = fmt(t);
-  $('total').textContent = fmt(sub - d + t);
-}
+  <!-- Toast Notification Stack -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+    <template x-for="toast in toasts" :key="toast.id">
+      <div
+        class="pointer-events-auto surface-card px-4 py-3 shadow-xl border flex items-center justify-between gap-3 text-xs sm:text-sm font-medium"
+        :class="{
+          'border-emerald-500/40 text-emerald-700 dark:text-emerald-300': toast.type === 'success',
+          'border-rose-500/40 text-rose-700 dark:text-rose-300': toast.type === 'error',
+          'border-indigo-500/40 text-slate-800 dark:text-slate-200': toast.type === 'info'
+        }"
+      >
+        <span x-text="toast.message"></span>
+        <button @click="dismissToast(toast.id)" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </template>
+  </div>
 
-// Product scan handler
-$('products').addEventListener('click', e => {
-  const b = e.target.closest('.prod');
-  if (!b) return;
-  const i = b.dataset.i;
-  cart[i] = cart[i] || { q: 0 };
-  cart[i].q++;
-  beep();
-  $('status').textContent = `✓ Scanned: ${items[i].n} (${fmt(items[i].p)})`;
-  render();
-});
+  <!-- Confirmation Modal -->
+  <div x-show="confirmModal.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div @click="confirmModal.open = false" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-sm surface-card p-6 space-y-4 z-10 shadow-2xl">
+      <h3 class="text-base font-bold" x-text="confirmModal.title"></h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" x-text="confirmModal.message"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button @click="confirmModal.open = false" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+        <button @click="confirmModal.open = false; if (confirmModal.onConfirm) confirmModal.onConfirm()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
 
-// Coupon scan handler
-$('coupon').addEventListener('click', () => {
-  if (!Object.keys(cart).length) {
-    $('status').textContent = '⚠ Scan a product before applying SAVE10.';
-    return;
-  }
-  couponOn = true;
-  beep();
-  $('status').textContent = '🎉 Coupon SAVE10 applied (10% BDT discount)';
-  render();
-});
+  <!-- Hidden Print Mount Point (Populated by printing.js in Phase 5) -->
+  <div id="print-area" aria-hidden="true"></div>
 
-// Clear cart handler
-$('clear').addEventListener('click', () => {
-  for (const k in cart) delete cart[k];
-  couponOn = false;
-  $('status').textContent = 'Cart reset.';
-  render();
-});
+  <!-- ========================================================================
+       7. ALPINE REGISTRATION & ES MODULE BOOTSTRAP
+       ======================================================================== -->
+  <script>
+    let trendChartInstance = null;
+    let deptChartInstance = null;
 
-// Print bill animation & reset
-$('print').addEventListener('click', () => {
-  if (!Object.keys(cart).length) {
-    $('status').textContent = '⚠ Cart is empty. Scan an item first.';
-    return;
-  }
-  const r = $('receipt');
-  r.style.transition = 'transform 0.75s ease-in';
-  r.style.transform = 'translateY(14px)';
-  $('status').textContent = '🖨️ Printing High Tech Super Shop BDT receipt…';
-  setTimeout(() => {
-    r.style.transform = 'none';
-    $('status').textContent = '✅ Bill printed! Ready for next customer.';
-    for (const k in cart) delete cart[k];
-    couponOn = false;
-    render();
-  }, 900);
-});
+    const I18N_DICT = {
+      bn: {
+        loginIdLabel: 'অ্যাডমিন / স্টাফ আইডি',
+        passwordLabel: 'পাসওয়ার্ড',
+        signInBtn: 'বাংলা মার্ট কন্ট্রোল প্যানেলে প্রবেশ করুন',
+        salesChannelLabel: 'বিক্রয় মাধ্যম:',
+        kpiGrossSales: 'মোট বিক্রি (POS + অনলাইন)',
+        kpiNetProfit: 'আনুমানিক নিট মুনাফা',
+        kpiOnlineRev: 'অনলাইন হোম ডেলিভারি আয়',
+        kpiInventory: 'মজুদ পণ্য তালিকা'
+      },
+      en: {
+        loginIdLabel: 'Admin / Staff ID',
+        passwordLabel: 'Password',
+        signInBtn: 'Sign In to Bangla Mart Control Panel',
+        salesChannelLabel: 'Sales Channel:',
+        kpiGrossSales: 'Combined Gross Sales',
+        kpiNetProfit: 'Estimated Net Profit',
+        kpiOnlineRev: 'Online Delivery Revenue',
+        kpiInventory: 'Inventory Health'
+      }
+    };
 
-// Theme toggle (Light / Dark mode)
-$('theme').addEventListener('click', () => {
-  const r = document.documentElement;
-  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
-  r.dataset.theme = dark ? 'light' : 'dark';
-});
-</script>
+    window.appShell = function () {
+      return {
+        lang: localStorage.getItem('banglamart_lang') || 'bn',
+        storeName: 'বাংলা মার্ট (Bangla Mart)',
+        activeTab: 'dashboard',
+        sidebarCollapsed: false,
+        mobileMenuOpen: false,
+        darkMode: localStorage.getItem('novamart_dark') === 'true',
+        printFormat: '80mm',
+        isLoading: true,
+        isAuthenticated: sessionStorage.getItem('novamart_admin_authenticated') === 'true',
+
+        t(key) {
+          return (I18N_DICT[this.lang] && I18N_DICT[this.lang][key]) || I18N_DICT.en[key] || key;
+        },
+
+        toggleLanguage() {
+          this.lang = this.lang === 'bn' ? 'en' : 'bn';
+          localStorage.setItem('banglamart_lang', this.lang);
+          this.showToast(
+            this.lang === 'bn'
+              ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে 🇧🇩'
+              : 'Language switched to English 🇬🇧',
+            'success'
+          );
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        translateChannel(ch) {
+          if (this.lang !== 'bn') return ch;
+          if (ch === 'All') return 'সব মাধ্যম';
+          if (ch === 'POS In-Store') return 'দোকান (POS)';
+          if (ch === 'Online Delivery') return 'অনলাইন ডেলিভারি';
+          return ch;
+        },
+
+        authForm: {
+          username: 'admin',
+          password: 'admin',
+          showPass: false,
+          error: ''
+        },
+
+        // Reactive Domain State
+        settings: {},
+        products: [],
+        sales: [],
+        onlineOrders: [],
+        customers: [],
+        coupons: [],
+        suppliers: [],
+        purchases: [],
+        stockLogs: [],
+        staffList: [],
+        activityLogs: [],
+
+        // Dashboard Sales Navigator State
+        dashboardFilter: {
+          channel: 'All',
+          department: 'All',
+          search: '',
+          sortBy: 'newest'
+        },
+
+        // 500-Product Inventory & 20-Category Filter State
+        inventoryFilter: {
+          search: '',
+          category: 'All',
+          lowStockOnly: false,
+          page: 1,
+          perPage: 24
+        },
+        productDetailModal: {
+          open: false,
+          product: null,
+          activePhotoIdx: 0
+        },
+        addProductModal: {
+          open: false,
+          title: '',
+          department: '১. ইলেকট্রনিক্স ও গ্যাজেটস',
+          variant: 'কালো / স্ট্যান্ডার্ড',
+          description: '',
+          whatsInTheBox: '১টি মূল পণ্য, ১টি ইউজার ম্যানুয়াল ও ওয়ারেন্টি কার্ড',
+          photo1: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
+          photo2: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80',
+          price: 1450,
+          shippingCost: 60,
+          stock: 25
+        },
+
+        // Online Orders & Delivery State
+        orderFilterStatus: 'All',
+        deliverySteps: ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'],
+        newOrderModal: {
+          open: false,
+          customerName: '',
+          phone: '',
+          shippingAddress: '',
+          productId: '',
+          qty: 1,
+          shippingFee: 4.50,
+          courierName: 'NovaExpress Fleet',
+          paymentStatus: 'COD Pending'
+        },
+        trackingModal: {
+          open: false,
+          order: null
+        },
+
+        currentUser: {
+          id: 'stf_1',
+          username: 'admin',
+          name: 'Avijit Biswas',
+          initials: 'AB',
+          role: 'Admin'
+        },
+
+        loginModal: {
+          open: false,
+          selectedStaffId: 'stf_1',
+          pin: '1234',
+          error: ''
+        },
+
+        navGroups: [
+          {
+            labelEn: 'Operations',
+            labelBn: 'দৈনন্দিন কার্যক্রম',
+            items: [
+              { id: 'dashboard', labelEn: 'Sales Navigator', labelBn: 'সেলস নেভিগেটর', shortLabel: 'Home', icon: 'layout-dashboard', subtitleEn: 'Graph & table analytics across POS & Online Delivery channels', subtitleBn: 'দোকান ও অনলাইন ডেলিভারির গ্রাফ এবং টেবিল বিশ্লেষণ', roles: ['Admin', 'Manager'] },
+              { id: 'pos', labelEn: 'POS / Billing', labelBn: 'ক্যাশ কাউন্টার (POS)', shortLabel: 'POS', icon: 'scan-barcode', subtitleEn: 'Fast barcode checkout, coupons & split payments', subtitleBn: 'দ্রুত বারকোড স্ক্যানিং, কুপন ও বিলিং কাউন্টার', roles: ['Admin', 'Manager', 'Cashier'] },
+              { id: 'orders', labelEn: 'Online Orders & Delivery', labelBn: 'অনলাইন অর্ডার ও ডেলিভারি', shortLabel: 'Delivery', icon: 'truck', badge: '', subtitleEn: 'Online shipments, courier tracking & COD payment collection', subtitleBn: 'হোম ডেলিভারি ট্র্যাকিং, কুরিয়ার ও ক্যাশ-অন-ডেলিভারি হিসাব', roles: ['Admin', 'Manager', 'Cashier'] },
+              { id: 'sales', labelEn: 'Sales & Returns', labelBn: 'বিক্রয় ইতিহাস ও রিটার্ন', shortLabel: 'Sales', icon: 'receipt', subtitleEn: 'Invoice history, reprints & stock-restoring refunds', subtitleBn: 'পুরানো রসিদ প্রিন্ট ও পণ্য ফেরত ব্যবস্থাপনা', roles: ['Admin', 'Manager', 'Cashier'] },
+            ]
+          },
+          {
+            labelEn: 'Catalog & Stock',
+            labelBn: 'পণ্য ও মজুদ ভান্ডার',
+            items: [
+              { id: 'inventory', labelEn: 'Products & Inventory', labelBn: 'পণ্য ও স্টক (৫০০ আইটেম)', shortLabel: 'Stock', icon: 'package', badge: '', subtitleEn: '500 products across 20 categories with multi-photos & box specs', subtitleBn: '২০টি ক্যাটাগরিতে ৫০০টি পণ্য, ছবি ও প্যাকেজ বিবরণী', roles: ['Admin', 'Manager'] },
+              { id: 'coupons', labelEn: 'Coupons & Promos', labelBn: 'কুপন ও ছাড় অফার', shortLabel: 'Promos', icon: 'ticket-percent', subtitleEn: 'Discount rules, BOGO deals & scannable promo QRs', subtitleBn: 'উৎসবের ছাড়, প্রোমো কোড ও কিউআর কুপন', roles: ['Admin', 'Manager'] },
+              { id: 'suppliers', labelEn: 'Suppliers & Purchases', labelBn: 'সরবরাহকারী ও ক্রয়', shortLabel: 'Supply', icon: 'warehouse', subtitleEn: 'Purchase orders, stock receiving & vendor payables', subtitleBn: 'পাইকারি ক্রয় অর্ডার ও সাপ্লায়ার বকেয়া হিসাব', roles: ['Admin', 'Manager'] },
+            ]
+          },
+          {
+            labelEn: 'CRM & Control',
+            labelBn: 'কাস্টমার ও সেটিংস',
+            items: [
+              { id: 'customers', labelEn: 'Customers & Loyalty', labelBn: 'ক্রেতা ও লয়্যালটি পয়েন্ট', shortLabel: 'CRM', icon: 'users', subtitleEn: 'Member profiles, purchase history & loyalty points', subtitleBn: 'নিয়মিত ক্রেতাদের তালিকা ও বোনাস পয়েন্ট', roles: ['Admin', 'Manager', 'Cashier'] },
+              { id: 'reports', labelEn: 'Reports & Exports', labelBn: 'আয়-ব্যয় রিপোর্ট', shortLabel: 'Reports', icon: 'bar-chart-3', subtitleEn: 'Profit, tax, valuation & cashier performance exports', subtitleBn: 'লাভ-ক্ষতি, ভ্যাট ও ক্যাটাগরি ভিত্তিক রিপোর্ট', roles: ['Admin', 'Manager'] },
+              { id: 'staff', labelEn: 'Staff & Activity Log', labelBn: 'কর্মচারী ও অ্যাক্টিভিটি লগ', shortLabel: 'Staff', icon: 'shield-check', subtitleEn: 'Role-based access control & audit trails', subtitleBn: 'স্টাফ পারমিশন ও কাজের লগ', roles: ['Admin'] },
+              { id: 'settings', labelEn: 'Store Settings', labelBn: 'দোকান সেটিংস', shortLabel: 'Settings', icon: 'settings', subtitleEn: 'Store branding, currency, receipt layout & backup', subtitleBn: 'বাংলা মার্ট ব্র্যান্ডিং, রসিদ ও ব্যাকআপ সেটিংস', roles: ['Admin'] },
+            ]
+          }
+        ],
+
+        toasts: [],
+        confirmModal: {
+          open: false,
+          title: '',
+          message: '',
+          onConfirm: null
+        },
+
+        get mobilePrimaryNav() {
+          return [
+            this.navGroups[0].items[0],
+            this.navGroups[0].items[1],
+            this.navGroups[0].items[2],
+            this.navGroups[1].items[0],
+          ];
+        },
+
+        get currentPageTitle() {
+          for (const g of this.navGroups) {
+            const found = g.items.find((i) => i.id === this.activeTab);
+            if (found) return this.lang === 'bn' ? found.labelBn : found.labelEn;
+          }
+          return this.lang === 'bn' ? 'সেলস নেভিগেটর' : 'Sales Navigator';
+        },
+
+        get currentPageSubtitle() {
+          for (const g of this.navGroups) {
+            const found = g.items.find((i) => i.id === this.activeTab);
+            if (found) return this.lang === 'bn' ? found.subtitleBn : found.subtitleEn;
+          }
+          return '';
+        },
+
+        get lowStockProducts() {
+          return this.products.filter((p) => Number(p.stock) <= Number(p.reorderLevel));
+        },
+
+        get categoryList() {
+          const set = new Set(this.products.map((p) => p.department).filter(Boolean));
+          return Array.from(set);
+        },
+
+        get filteredProducts() {
+          let list = this.products;
+          if (this.inventoryFilter.category !== 'All') {
+            list = list.filter((p) => p.department === this.inventoryFilter.category);
+          }
+          if (this.inventoryFilter.lowStockOnly) {
+            list = list.filter((p) => Number(p.stock) <= Number(p.reorderLevel));
+          }
+          if (this.inventoryFilter.search.trim()) {
+            const q = this.inventoryFilter.search.toLowerCase();
+            list = list.filter(
+              (p) =>
+                (p.title || p.name || '').toLowerCase().includes(q) ||
+                (p.sku || '').toLowerCase().includes(q) ||
+                (p.brand || '').toLowerCase().includes(q) ||
+                (p.department || '').toLowerCase().includes(q)
+            );
+          }
+          return list;
+        },
+
+        get totalInventoryPages() {
+          return Math.max(1, Math.ceil(this.filteredProducts.length / this.inventoryFilter.perPage));
+        },
+
+        get paginatedProducts() {
+          const start = (this.inventoryFilter.page - 1) * this.inventoryFilter.perPage;
+          return this.filteredProducts.slice(start, start + this.inventoryFilter.perPage);
+        },
+
+        get activeDeliveriesCount() {
+          return this.onlineOrders.filter((o) => o.deliveryStatus !== 'Delivered' && o.deliveryStatus !== 'Cancelled').length;
+        },
+
+        get filteredOnlineOrders() {
+          if (this.orderFilterStatus === 'All') return this.onlineOrders;
+          return this.onlineOrders.filter((o) => o.deliveryStatus === this.orderFilterStatus);
+        },
+
+        get unifiedNavigatorRows() {
+          const posRows = this.sales.map((s) => ({
+            id: s.id,
+            refNumber: s.invoiceNo,
+            createdAt: s.createdAt,
+            channel: 'POS In-Store',
+            customerName: s.customerName,
+            items: s.items || [],
+            itemSummary: (s.items || []).map((i) => `${i.qty}x ${i.name}`).join(', '),
+            paymentMethod: s.paymentMethod,
+            paymentStatus: 'Paid',
+            fulfillmentStatus: s.status || 'Completed',
+            grandTotal: Number(s.grandTotal) || 0,
+            profitTotal: Number(s.profitTotal) || 0
+          }));
+
+          const onlineRows = this.onlineOrders.map((o) => ({
+            id: o.id,
+            refNumber: o.orderNumber,
+            createdAt: o.createdAt,
+            channel: 'Online Delivery',
+            customerName: o.customerName,
+            items: o.items || [],
+            itemSummary: (o.items || []).map((i) => `${i.qty}x ${i.name}`).join(', '),
+            paymentMethod: o.paymentMethod,
+            paymentStatus: o.paymentStatus,
+            fulfillmentStatus: o.deliveryStatus,
+            grandTotal: Number(o.grandTotal) || 0,
+            profitTotal: (Number(o.subtotal) || 0) * 0.38
+          }));
+
+          return [...posRows, ...onlineRows];
+        },
+
+        get filteredNavigatorRows() {
+          let rows = this.unifiedNavigatorRows;
+          if (this.dashboardFilter.channel !== 'All') {
+            rows = rows.filter((r) => r.channel === this.dashboardFilter.channel);
+          }
+          if (this.dashboardFilter.department !== 'All') {
+            rows = rows.filter((r) => r.items.some((i) => i.department === this.dashboardFilter.department));
+          }
+          if (this.dashboardFilter.search.trim()) {
+            const q = this.dashboardFilter.search.toLowerCase();
+            rows = rows.filter(
+              (r) =>
+                r.refNumber.toLowerCase().includes(q) ||
+                r.customerName.toLowerCase().includes(q) ||
+                r.itemSummary.toLowerCase().includes(q)
+            );
+          }
+          if (this.dashboardFilter.sortBy === 'highest') {
+            rows = [...rows].sort((a, b) => b.grandTotal - a.grandTotal);
+          } else if (this.dashboardFilter.sortBy === 'lowest') {
+            rows = [...rows].sort((a, b) => a.grandTotal - b.grandTotal);
+          } else {
+            rows = [...rows].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          }
+          return rows;
+        },
+
+        get dashboardMetrics() {
+          const rows = this.filteredNavigatorRows;
+          const totalRevenue = rows.reduce((acc, r) => acc + r.grandTotal, 0);
+          const totalProfit = rows.reduce((acc, r) => acc + r.profitTotal, 0);
+          const marginPct = totalRevenue > 0 ? ((totalProfit / totalRevenue) * 100).toFixed(1) : '0.0';
+          const onlineRevenue = this.onlineOrders.reduce((acc, o) => acc + (Number(o.grandTotal) || 0), 0);
+          const codPendingCount = this.onlineOrders.filter((o) => o.paymentStatus !== 'Paid').length;
+
+          return {
+            totalRevenue,
+            totalProfit,
+            marginPct,
+            totalOrders: rows.length,
+            onlineRevenue,
+            codPendingCount
+          };
+        },
+
+        async initApp() {
+          try {
+            try {
+              const [{ Utils }, { db }, { AuthService }] = await Promise.all([
+                import('./js/utils.js'),
+                import('./js/db.js'),
+                import('./js/auth.js')
+              ]);
+              window.NovaMart = { Utils, db, AuthService };
+            } catch {
+              window.NovaMart = createEmbeddedCore();
+            }
+
+            const { db, AuthService } = window.NovaMart;
+            await db.seedIfEmpty(false);
+            await this.reloadAllData();
+
+            const session = await AuthService.getCurrentSession();
+            if (session) {
+              this.currentUser = session;
+              this.isAuthenticated = true;
+            } else {
+              this.isAuthenticated = false;
+            }
+          } catch (err) {
+            console.error('Initialization error:', err);
+          } finally {
+            this.isLoading = false;
+            this.$nextTick(() => {
+              this.refreshIcons();
+              if (this.isAuthenticated && this.activeTab === 'dashboard') {
+                this.renderDashboardCharts();
+              }
+            });
+          }
+        },
+
+        async submitCredentialLogin() {
+          this.authForm.error = '';
+          try {
+            const AuthService = window.NovaMart?.AuthService;
+            const user = await AuthService.loginWithCredentials(this.authForm.username, this.authForm.password);
+            this.currentUser = user;
+            this.isAuthenticated = true;
+            await this.reloadAllData();
+            this.showToast(`Welcome back, ${user.name} (${user.role})`, 'success');
+            this.$nextTick(() => {
+              this.refreshIcons();
+              if (this.activeTab === 'dashboard') this.renderDashboardCharts();
+            });
+          } catch (err) {
+            this.authForm.error = err.message;
+          }
+        },
+
+        logoutAdmin() {
+          window.NovaMart?.AuthService?.logout();
+          this.isAuthenticated = false;
+          this.authForm.password = '';
+          this.authForm.error = '';
+          this.showToast('Session locked. Please sign in.', 'info');
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        async reloadAllData() {
+          const { db } = window.NovaMart || {};
+          if (!db) return;
+
+          const [settingsArr, products, sales, onlineOrders, customers, coupons, suppliers, purchases, stockLogs, staffList, activityLogs] = await Promise.all([
+            db.getAll('settings'),
+            db.getAll('products'),
+            db.getAll('sales'),
+            db.getAll('onlineOrders'),
+            db.getAll('customers'),
+            db.getAll('coupons'),
+            db.getAll('suppliers'),
+            db.getAll('purchases'),
+            db.getAll('stockLogs'),
+            db.getAll('staff'),
+            db.getAll('activityLogs')
+          ]);
+
+          this.settings = settingsArr[0] || {};
+          if (this.settings.storeName) this.storeName = this.settings.storeName;
+          if (this.settings.paperSize) this.printFormat = this.settings.paperSize;
+          if (this.settings.brandColor) this.applyBrandColor(this.settings.brandColor);
+
+          this.products = products;
+          this.sales = sales.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          this.onlineOrders = onlineOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          this.customers = customers;
+          this.coupons = coupons;
+          this.suppliers = suppliers;
+          this.purchases = purchases.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          this.stockLogs = stockLogs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          this.staffList = staffList;
+          this.activityLogs = activityLogs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+          const lowCount = this.products.filter((p) => Number(p.stock) <= Number(p.reorderLevel)).length;
+          const invItem = this.navGroups[1].items.find((i) => i.id === 'inventory');
+          if (invItem) invItem.badge = lowCount > 0 ? `${lowCount} Low` : '';
+
+          const delivItem = this.navGroups[0].items.find((i) => i.id === 'orders');
+          if (delivItem) delivItem.badge = this.activeDeliveriesCount > 0 ? `${this.activeDeliveriesCount}` : '';
+        },
+
+        renderDashboardCharts() {
+          if (!window.Chart) return;
+          const isDark = this.darkMode;
+          const textColor = isDark ? '#cbd5e1' : '#475569';
+          const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.06)';
+          // 1. Sales & Profit Trend Chart (Bangladeshi Bottle Green & Crimson Sun)
+          const trendCanvas = document.getElementById('salesTrendChart');
+          if (trendCanvas) {
+            if (trendChartInstance) trendChartInstance.destroy();
+            const labels = this.lang === 'bn'
+              ? ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'আজ']
+              : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Today'];
+            const revSeries = [310, 420, 385, 510, 490, 620, Math.max(240, Math.round(this.dashboardMetrics.totalRevenue))];
+            const profitSeries = revSeries.map((v) => Math.round(v * 0.42));
+
+            trendChartInstance = new Chart(trendCanvas, {
+              type: 'line',
+              data: {
+                labels,
+                datasets: [
+                  {
+                    label: this.lang === 'bn' ? 'মোট বিক্রি (৳ / $)' : 'Gross Revenue',
+                    data: revSeries,
+                    borderColor: '#006a4e',
+                    backgroundColor: 'rgba(0, 106, 78, 0.16)',
+                    fill: true,
+                    tension: 0.35,
+                    borderWidth: 2.5
+                  },
+                  {
+                    label: this.lang === 'bn' ? 'নিট মুনাফা' : 'Net Profit',
+                    data: profitSeries,
+                    borderColor: '#f42a41',
+                    backgroundColor: 'rgba(244, 42, 65, 0.08)',
+                    fill: true,
+                    tension: 0.35,
+                    borderWidth: 2
+                  }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: textColor, font: { family: '"Hind Siliguri", Inter', size: 12 } } } },
+                scales: {
+                  x: { ticks: { color: textColor }, grid: { display: false } },
+                  y: { ticks: { color: textColor }, grid: { color: gridColor } }
+                }
+              }
+            });
+          }
+
+          // 2. Department Share Doughnut Chart
+          const deptCanvas = document.getElementById('deptShareChart');
+          if (deptCanvas) {
+            if (deptChartInstance) deptChartInstance.destroy();
+            const deptTotals = {};
+            this.filteredNavigatorRows.forEach((row) => {
+              row.items.forEach((item) => {
+                const d = item.department || 'Fresh Grocery & Produce';
+                deptTotals[d] = (deptTotals[d] || 0) + (Number(item.price) * Number(item.qty));
+              });
+            });
+            if (Object.keys(deptTotals).length === 0) {
+              deptTotals['No Matching Sales'] = 1;
+            }
+
+            deptChartInstance = new Chart(deptCanvas, {
+              type: 'doughnut',
+              data: {
+                labels: Object.keys(deptTotals),
+                datasets: [{
+                  data: Object.values(deptTotals),
+                  backgroundColor: ['#006a4e', '#f42a41', '#d97706', '#0d9488', '#15803d', '#e11d48', '#b45309'],
+                  borderWidth: 0
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '66%',
+                plugins: {
+                  legend: { position: 'bottom', labels: { color: textColor, boxWidth: 10, font: { family: '"Hind Siliguri", Inter', size: 11 } } }
+                }
+              }
+            });
+          }
+        },
+
+        inspectProductDetails(prod) {
+          this.productDetailModal = {
+            open: true,
+            product: prod,
+            activePhotoIdx: 0
+          };
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        openAddProductModal() {
+          this.addProductModal = {
+            open: true,
+            title: '',
+            department: this.categoryList[0] || '১. ইলেকট্রনিক্স ও গ্যাজেটস',
+            variant: 'কালো / স্ট্যান্ডার্ড',
+            description: '',
+            whatsInTheBox: '১টি মূল পণ্য, ১টি ইউজার ম্যানুয়াল ও ওয়ারেন্টি কার্ড',
+            photo1: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
+            photo2: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80',
+            price: 1450,
+            shippingCost: 60,
+            stock: 25
+          };
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        async saveNewProduct() {
+          const { db, Utils, AuthService } = window.NovaMart;
+          const nextIdx = this.products.length + 1;
+          const sku = `BD-${1000 + nextIdx}`;
+          const newProd = {
+            id: Utils.uid('prd'),
+            sku,
+            barcode: `89499${String(nextIdx).padStart(5, '0')}`,
+            title: this.addProductModal.title,
+            name: this.addProductModal.title,
+            department: this.addProductModal.department,
+            category: this.addProductModal.department,
+            brand: 'বাংলা সিলেক্ট',
+            variant: this.addProductModal.variant || 'স্ট্যান্ডার্ড',
+            variants: [this.addProductModal.variant || 'স্ট্যান্ডার্ড', 'প্রো সংস্করণ'],
+            description: this.addProductModal.description,
+            whatsInTheBox: this.addProductModal.whatsInTheBox,
+            shippingCost: Number(this.addProductModal.shippingCost) || 0,
+            freeShippingEligible: Number(this.addProductModal.shippingCost) === 0,
+            estimatedDelivery: Number(this.addProductModal.shippingCost) === 0 ? '২৪-৪৮ ঘণ্টা (ফ্রি এক্সপ্রেস)' : '২-৩ কার্যদিবস',
+            weight: '০.৬৫ কেজি',
+            warranty: '১২ মাসের অফিশিয়াল ওয়ারেন্টি',
+            cost: Math.round(Number(this.addProductModal.price) * 0.62),
+            price: Number(this.addProductModal.price),
+            taxRate: 7.5,
+            stock: Number(this.addProductModal.stock) || 10,
+            reorderLevel: 8,
+            unit: 'পিস',
+            image: this.addProductModal.photo1,
+            images: [this.addProductModal.photo1, this.addProductModal.photo2]
+          };
+
+          await db.put('products', newProd);
+          await AuthService.logActivity(this.currentUser, `Added product ${newProd.sku}: ${newProd.title}`);
+          this.addProductModal.open = false;
+          await this.reloadAllData();
+          this.showToast(`Added "${newProd.title}" to ${newProd.department}!`, 'success');
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        openNewOnlineOrderModal() {
+          const firstProd = this.products[0];
+          this.newOrderModal = {
+            open: true,
+            customerName: '',
+            phone: '',
+            shippingAddress: '',
+            productId: firstProd?.id || '',
+            qty: 1,
+            shippingFee: firstProd ? (firstProd.shippingCost || 0) : 4.50,
+            courierName: 'NovaExpress Fleet',
+            paymentStatus: 'COD Pending'
+          };
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        async saveNewOnlineOrder() {
+          const { db, Utils, AuthService } = window.NovaMart;
+          const prod = this.products.find((p) => p.id === this.newOrderModal.productId);
+          if (!prod) return;
+
+          const qty = Math.max(1, Number(this.newOrderModal.qty) || 1);
+          const shipFee = Number(this.newOrderModal.shippingFee) || 0;
+          const subtotal = prod.price * qty;
+          const orderObj = {
+            id: Utils.uid('ord'),
+            orderNumber: `WEB-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
+            createdAt: new Date().toISOString(),
+            customerName: this.newOrderModal.customerName,
+            phone: this.newOrderModal.phone,
+            deliveryMethod: 'Home Delivery',
+            shippingAddress: this.newOrderModal.shippingAddress,
+            courierName: this.newOrderModal.courierName || 'NovaExpress Fleet',
+            trackingNumber: `TRK-${Math.floor(1000000 + Math.random() * 9000000)}-BD`,
+            deliveryStatus: 'Order Placed',
+            paymentMethod: this.newOrderModal.paymentStatus === 'Paid' ? 'Online Payment' : 'Cash on Delivery (COD)',
+            paymentStatus: this.newOrderModal.paymentStatus,
+            shippingFee: shipFee,
+            items: [{ productId: prod.id, sku: prod.sku, name: prod.name, department: prod.department, qty, price: prod.price }],
+            subtotal,
+            grandTotal: subtotal + shipFee,
+            timeline: [{ status: 'Order Placed', time: new Date().toISOString(), note: `Created by ${this.currentUser.name}` }]
+          };
+
+          await db.put('onlineOrders', orderObj);
+          await AuthService.logActivity(this.currentUser, `Created online delivery order ${orderObj.orderNumber}`);
+          this.newOrderModal.open = false;
+          await this.reloadAllData();
+          this.showToast(`Online order ${orderObj.orderNumber} dispatched!`, 'success');
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        async updateOrderDeliveryStatus(orderId, newStatus) {
+          const { db, AuthService } = window.NovaMart;
+          const order = await db.getById('onlineOrders', orderId);
+          if (!order) return;
+
+          order.deliveryStatus = newStatus;
+          order.timeline = order.timeline || [];
+          order.timeline.push({
+            status: newStatus,
+            time: new Date().toISOString(),
+            note: `Updated by ${this.currentUser.name}`
+          });
+
+          await db.put('onlineOrders', order);
+          await AuthService.logActivity(this.currentUser, `Updated ${order.orderNumber} delivery to ${newStatus}`);
+          await this.reloadAllData();
+          this.showToast(`${order.orderNumber} marked as ${newStatus}`, 'info');
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        async markOrderPaid(orderId) {
+          const { db, AuthService } = window.NovaMart;
+          const order = await db.getById('onlineOrders', orderId);
+          if (!order) return;
+
+          order.paymentStatus = 'Paid';
+          order.timeline = order.timeline || [];
+          order.timeline.push({
+            status: 'Payment Collected',
+            time: new Date().toISOString(),
+            note: `COD payment verified by ${this.currentUser.name}`
+          });
+
+          await db.put('onlineOrders', order);
+          await AuthService.logActivity(this.currentUser, `Collected payment for ${order.orderNumber}`);
+          await this.reloadAllData();
+          this.showToast(`Payment confirmed for ${order.orderNumber}`, 'success');
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        inspectOrderTracking(order) {
+          this.trackingModal = { open: true, order };
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        applyBrandColor(hex) {
+          document.documentElement.style.setProperty('--brand-primary', hex);
+          document.documentElement.style.setProperty('--brand-primary-hover', hex);
+        },
+
+        formatMoney(amount) {
+          const Utils = window.NovaMart?.Utils;
+          if (Utils) {
+            return Utils.formatCurrency(amount, this.settings.currency || 'BDT', this.settings.locale || 'bn-BD');
+          }
+          return '৳' + (Number(amount) || 0).toFixed(2);
+        },
+
+        getTabRoles(tabId) {
+          for (const g of this.navGroups) {
+            const found = g.items.find((i) => i.id === tabId);
+            if (found) return found.roles;
+          }
+          return [];
+        },
+
+        refreshIcons() {
+          if (window.lucide) {
+            window.lucide.createIcons();
+          }
+        },
+
+        navigate(tabId) {
+          if (!this.canAccess(this.getTabRoles(tabId))) {
+            this.showToast(`Access denied for ${this.currentUser.role} role.`, 'error');
+            return;
+          }
+          this.activeTab = tabId;
+          this.$nextTick(() => {
+            this.refreshIcons();
+            if (tabId === 'dashboard') this.renderDashboardCharts();
+          });
+        },
+
+        canAccess(allowedRoles) {
+          if (!allowedRoles || allowedRoles.length === 0) return true;
+          return allowedRoles.includes(this.currentUser.role);
+        },
+
+        toggleDarkMode() {
+          this.darkMode = !this.darkMode;
+          localStorage.setItem('novamart_dark', this.darkMode);
+          this.$nextTick(() => {
+            this.refreshIcons();
+            if (this.activeTab === 'dashboard') this.renderDashboardCharts();
+          });
+        },
+
+        openRoleSwitcher() {
+          this.loginModal.selectedStaffId = this.currentUser.id || 'stf_1';
+          this.loginModal.pin = '';
+          this.loginModal.error = '';
+          this.loginModal.open = true;
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        async submitStaffLogin() {
+          try {
+            const AuthService = window.NovaMart?.AuthService;
+            if (!AuthService) throw new Error('Auth module not loaded.');
+            const staff = await AuthService.loginWithPin(this.loginModal.selectedStaffId, this.loginModal.pin);
+            this.currentUser = staff;
+            this.loginModal.open = false;
+            if (!this.canAccess(this.getTabRoles(this.activeTab))) {
+              this.activeTab = 'pos';
+            }
+            await this.reloadAllData();
+            this.showToast(`Signed in as ${staff.name} (${staff.role})`, 'success');
+            this.$nextTick(() => this.refreshIcons());
+          } catch (err) {
+            this.loginModal.error = err.message;
+          }
+        },
+
+        async resetDemoWorkspace() {
+          const db = window.NovaMart?.db;
+          if (!db) return;
+          this.openConfirm(
+            'Reset All Demo Data?',
+            'This will wipe local changes and restore the 32 demo products, customers, coupons, and sample sales.',
+            async () => {
+              this.isLoading = true;
+              await db.seedIfEmpty(true);
+              await this.reloadAllData();
+              this.isLoading = false;
+              this.showToast('Demo store data restored successfully!', 'success');
+              this.$nextTick(() => this.refreshIcons());
+            }
+          );
+        },
+
+        showToast(message, type = 'info') {
+          const id = Date.now() + Math.random();
+          this.toasts.push({ id, message, type });
+          this.$nextTick(() => this.refreshIcons());
+          setTimeout(() => this.dismissToast(id), 3500);
+        },
+
+        dismissToast(id) {
+          this.toasts = this.toasts.filter((t) => t.id !== id);
+        },
+
+        openConfirm(title, message, onConfirm) {
+          this.confirmModal = { open: true, title, message, onConfirm };
+          this.$nextTick(() => this.refreshIcons());
+        },
+
+        handleGlobalShortcuts(e) {
+          if (e.key === 'F2') {
+            e.preventDefault();
+            this.navigate('pos');
+            this.$nextTick(() => document.getElementById('pos-search-input')?.focus());
+          }
+          if (e.key === 'F4') {
+            e.preventDefault();
+            if (this.activeTab !== 'pos') this.navigate('pos');
+            window.dispatchEvent(new CustomEvent('pos:checkout'));
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+            e.preventDefault();
+            window.print();
+          }
+        }
+      };
+    };
+
+    // Standalone fallback core so Preview pane & file:// work with zero external module errors
+    function createEmbeddedCore() {
+      const Utils = {
+        uid: (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+        formatCurrency: (amt, cur = 'BDT', loc = 'bn-BD') => {
+          const val = Number(amt) || 0;
+          if (cur === 'BDT') return `৳${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur }).format(val); }
+          catch { return `৳${val.toFixed(2)}`; }
+        },
+        clone: (o) => JSON.parse(JSON.stringify(o))
+      };
+
+      const db = {
+        async getAll(store) {
+          try { return JSON.parse(localStorage.getItem(`nm_${store}`) || '[]'); } catch { return []; }
+        },
+        async getById(store, id) {
+          const all = await this.getAll(store);
+          return all.find((x) => x.id === id) || null;
+        },
+        async put(store, item) {
+          const all = await this.getAll(store);
+          const clean = Utils.clone(item);
+          if (!clean.id) clean.id = Utils.uid(store.slice(0, 3));
+          const idx = all.findIndex((x) => x.id === clean.id);
+          if (idx >= 0) all[idx] = clean; else all.push(clean);
+          localStorage.setItem(`nm_${store}`, JSON.stringify(all));
+          return clean;
+        },
+        async bulkPut(store, items) {
+          for (const it of items) await this.put(store, it);
+        },
+        async seedIfEmpty(force = false) {
+          const existing = await this.getAll('products');
+          const hasUniqueItemPhotos = existing.length >= 500 && existing[0]?.photoVersion === 'v3_unique_images_folder';
+          if (!force && hasUniqueItemPhotos) return false;
+          const nowIso = new Date().toISOString();
+
+          let photoLib = null;
+          try {
+            photoLib = await import('./images/catalog-photos.js');
+          } catch {
+            photoLib = null;
+          }
+
+          const cats20 = [
+            { name: '১. ইলেকট্রনিক্স ও গ্যাজেটস', code: 'ELC', basePrice: 3200, tax: 7.5, ship: 80, warranty: '১২ মাসের অফিশিয়াল ওয়ারেন্টি', box: '১টি গ্যাজেট ইউনিট, ১টি টাইপ-সি ক্যাবল ও ওয়ারেন্টি কার্ড', variants: ['কালো / স্ট্যান্ডার্ড', 'সিলভার / প্রো এডিশন', 'মিডনাইট ব্লু'], nouns: ['এএনসি ওয়্যারলেস হেডফোন', 'স্মার্ট ওয়াচ অ্যামোলেড প্রো', 'ব্লুটুথ পোর্টেবল স্পিকার', 'মিনি প্রজেক্টর এইচডি', 'অ্যাকশন ক্যামেরা ৪কে', 'মিনি ড্রোন ক্যামেরা', 'ওয়্যারলেস মাইক্রোফোন সেট', 'এলইডি রিং লাইট স্টুডিও'], photos: ['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80'] },
+            { name: '২. মোবাইল ও এক্সেসরিজ', code: 'MOB', basePrice: 1850, tax: 5, ship: 60, warranty: '৬ মাসের রিপ্লেসমেন্ট গ্যারান্টি', box: '১টি মোবাইল/এক্সেসরিজ, ১টি ফাস্ট চার্জার ক্যাবল ও কেস', variants: ['৮জিবি/১২৮জিবি কালো', '৮জিবি/২৫৬জিবি নীল', '৬৫ ওয়াট ফাস্ট চার্জার'], nouns: ['৫জি স্মার্টফোন প্রো ম্যাক্স', '১০০০০ এমএএইচ পাওয়ার ব্যাংক', 'টিডব্লিউএস ইয়ারবাডস লো-লেটেন্সি', '৬৫ ওয়াট ফাস্ট চার্জার', 'ম্যাগসেফ ক্লিয়ার ব্যাক কভার'], photos: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৩. কম্পিউটার ও ল্যাপটপ', code: 'CMP', basePrice: 4800, tax: 5, ship: 100, warranty: '২৪ মাসের সার্ভিস ওয়ারেন্টি', box: '১টি ল্যাপটপ/পেরিফেরাল, ১টি পাওয়ার অ্যাডাপ্টার ও পাউচ', variants: ['কোর আই৫ / ১৬জিবি', 'রাইজেন ৭ / ১টিবি', 'আরজিবি মেকানিক্যাল'], nouns: ['আল্ট্রাবুক ল্যাপটপ ১৪ ইঞ্চি', 'মেকানিক্যাল গেমিং কিবোর্ড', 'ওয়্যারলেস এরগনোমিক মাউস', '১ টেরাবাইট পোর্টেবল এসএসডি', 'ওয়াই-ফাই ৬ ডুয়াল ব্যান্ড রাউটার'], photos: ['https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৪. পুরুষদের ফ্যাশন ও পোশাক', code: 'MEN', basePrice: 1250, tax: 7.5, ship: 60, warranty: '৭ দিনের সহজ সাইজ পরিবর্তন', box: '১টি প্রিমিয়াম পোশাক প্যাক ও অতিরিক্ত বোতাম', variants: ['সাইজ: এম | নেভি ব্লু', 'সাইজ: এল | বটল গ্রিন', 'সাইজ: এক্সএল | মেরুন'], nouns: ['প্রিমিয়াম কটন পাঞ্জাবি', 'সুপিমা কটন পোলো শার্ট', 'স্লিম-ফিট ফরমাল শার্ট', 'স্ট্রেচ ডেনিম জিন্স প্যান্ট', 'হালকা উইন্ডব্রেকার জ্যাকেট'], photos: ['https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৫. নারীদের ফ্যাশন ও পোশাক', code: 'WMN', basePrice: 1650, tax: 7.5, ship: 60, warranty: '৭ দিনের সহজ সাইজ এক্সচেঞ্জ', box: '১টি পোশাক সেট ও ম্যাচিং ওড়না', variants: ['ফ্রি সাইজ | জামদানি লাল', 'সাইজ: এম | পান্না সবুজ', 'সাইজ: এল | বাসন্তী হলুদ'], nouns: ['ঢাকাই জামদানি শাড়ি', 'এমব্রয়ডারি থ্রি-পিস সেট', 'সিল্ক কাতান শাড়ি', 'হ্যান্ডলুম কটন কুর্তি'], photos: ['https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৬. শিশুদের পোশাক ও খেলনা', code: 'KID', basePrice: 890, tax: 5, ship: 60, warranty: '১০০% শিশু-নিরাপদ সার্টিফাইড', box: '১টি শিশুদের পোশাক/খেলনা সেট ও গিফট বক্স', variants: ['বয়স ২-৪ বছর', 'বয়স ৫-৭ বছর', 'শিক্ষামূলক ব্লক কিট'], nouns: ['কটন বেবি রোম্পার সেট', 'রিমোট কন্ট্রোল স্টান্ট কার', '৫০০ পিস ম্যাগনেটিক ব্লকস', 'সফট পান্ডা টেডি বিয়ার'], photos: ['https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৭. জুতা ও ব্যাগ', code: 'SHB', basePrice: 1950, tax: 7.5, ship: 70, warranty: '৬ মাসের সোল ও সেলাই গ্যারান্টি', box: '১ জোড়া জুতা / ১টি ব্যাগ ও ডাস্ট পাউচ', variants: ['সাইজ ৪০ | ট্যান', 'সাইজ ৪১ | কালো', 'সাইজ ৪২ | জলপাই'], nouns: ['ক্লাউডফোম রানিং স্নিকার্স', 'খাঁটি চামড়ার ফরমাল জুতা', '৩৫ লিটার ট্রাভেল ব্যাকপ্যাক', 'লেডিস হ্যান্ডব্যাগ টোট'], photos: ['https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৮. ঘড়ি ও অলংকার', code: 'WCH', basePrice: 2450, tax: 7.5, ship: 60, warranty: '১২ মাসের মেশিন ও কালার গ্যারান্টি', box: '১টি ভেলভেট গিফট বক্স ও ওয়ারেন্টি কার্ড', variants: ['সিলভার ডায়াল', 'রোজ গোল্ড স্ট্র্যাপ', 'খাঁটি চামড়ার বেল্ট'], nouns: ['ক্রোনোগ্রাফ স্টিল রিস্টওয়াচ', 'লেদার স্ট্র্যাপ ক্লাসিক ঘড়ি', 'গোল্ড-প্লেটেড নেকলেস সেট', 'মুক্তার কানের দুল ও লকেট'], photos: ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80'] },
+            { name: '৯. সৌন্দর্য ও ব্যক্তিগত যত্ন', code: 'BTY', basePrice: 680, tax: 7.5, ship: 50, warranty: '১০০% অরিজিনাল প্রোডাক্ট', box: '১টি সিলড প্রোডাক্ট বোতল ও লিফলেট', variants: ['৫০ মিলি ট্রাভেল', '১০০ মিলি রেগুলার', '২০০ মিলি ফ্যামিলি'], nouns: ['হায়ালুরনিক অ্যাসিড সিরাম', 'ম্যাট লিকুইড লিপস্টিক সেট', 'পারফিউম ওদ ও রোজ ১০০ মিলি'], photos: ['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১০. স্বাস্থ্য ও চিকিৎসা সামগ্রী', code: 'HLT', basePrice: 1150, tax: 0, ship: 50, warranty: '১২ মাসের ক্লিনিক্যাল ওয়ারেন্টি', box: '১টি মেডিকেল ডিভাইস ও বাংলা নির্দেশিকা', variants: ['ডিজিটাল এলসিডি', 'রিচার্জেবল টাইপ-সি', '৬০ ক্যাপসুল বোতল'], nouns: ['ডিজিটাল ব্লাড প্রেশার মনিটর', 'ফার্স্ট এইড ইমার্জেন্সি বক্স'], photos: ['https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১১. মুদি ও নিত্যপ্রয়োজনীয় পণ্য', code: 'GRC', basePrice: 340, tax: 0, ship: 40, warranty: '১০০% খাঁটি ও সতেজ পণ্য', box: '১টি ফুড-গ্রেড সিলড প্যাকেট ও পুষ্টিগুণ তালিকা', variants: ['৫০০ গ্রাম প্যাক', '১ কেজি ফ্যামিলি', '৫ কেজি মেগা বস্তা'], nouns: ['মিনিকেট প্রিমিয়াম চাল (৫ কেজি)', 'সুন্দরবনের প্রাকৃতিক মধু', 'খাঁটি সরিষার তেল (১ লিটার)', 'সিলেটি খাঁটি চা পাতা (৫০০ গ্রাম)'], photos: ['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১২. গৃহসজ্জা ও আসবাবপত্র', code: 'HOM', basePrice: 2800, tax: 7.5, ship: 120, warranty: '১২ মাসের কাঠ ও ফিনিশিং ওয়ারেন্টি', box: '১টি ফার্নিচার/গৃহসজ্জা সেট ও অ্যাসেম্বলি গাইড', variants: ['প্রাকৃতিক সেগুন ফিনিশ', 'ডার্ক ওয়ালনাট কাঠ', 'কিং সাইজ বেডশিট'], nouns: ['সেগুন কাঠের টি-টেবিল', 'কিং সাইজ কটন বেডশিট সেট', 'টেবিল ল্যাম্প কাঠের বেস'], photos: ['https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৩. রান্নাঘর ও ডাইনিং সামগ্রী', code: 'KIT', basePrice: 1350, tax: 7.5, ship: 60, warranty: '৩ বছরের স্টেইনলেস গ্যারান্টি', box: '১টি কুকওয়্যার/ডাইনিং সেট ও গ্লাস ঢাকনা', variants: ['২৪ সেমি নন-স্টিক প্যান', '২৮ সেমি গভীর কড়াই', '২৪ পিস ডিনার সেট'], nouns: ['নন-স্টিক কড়াই ও ঢাকনা সেট', 'জাপানিজ শেফ ছুরি সেট', 'ডাবল-ওয়াল চা ও কফি মগ (৬ পিস)'], photos: ['https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৪. হোম অ্যাপ্লায়েন্সেস', code: 'APP', basePrice: 4500, tax: 7.5, ship: 100, warranty: '২৪ মাসের মোটর ওয়ারেন্টি', box: '১টি হোম অ্যাপ্লায়েন্স ইউনিট ও ওয়ারেন্টি কার্ড', variants: ['৭৫০ ওয়াট হেভি মোটর', '১.৮ লিটার স্টেইনলেস', '৫.৫ লিটার ডিজিটাল'], nouns: ['ডিজিটাল এয়ার ফ্রায়ার ৫.৫ লিটার', 'কফি মেকার এসপ্রেসো মেশিন', 'কর্ডলেস স্টিক ভ্যাকুয়াম ক্লিনার'], photos: ['https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৫. বই ও স্টেশনারি', code: 'BKS', basePrice: 420, tax: 0, ship: 40, warranty: 'অরিজিনাল প্রিন্ট গ্যারান্টি', box: '১টি হার্ডকভার বই / স্টেশনারি সেট ও বুকমার্ক', variants: ['হার্ডকভার সংস্করণ', 'পেপারব্যাক কপি', '১২-রঙের আর্ট কম্বো'], nouns: ['হুমায়ূন আহমেদ সমগ্র সংকলন', 'হ্যান্ডকভার ডটেড বুলেট জার্নাল', 'জেল পেন ১২ কালার সেট'], photos: ['https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৬. খেলাধুলা ও ফিটনেস', code: 'SPT', basePrice: 1450, tax: 7.5, ship: 70, warranty: '১২ মাসের পারফরম্যান্স ওয়ারেন্টি', box: '১টি স্পোর্টস আইটেম ও ক্যারি ব্যাগ', variants: ['ফুল সাইজ প্রো', '৬ মিমি ইয়োগা ম্যাট', '১০ কেজি ডাম্বেল জোড়া'], nouns: ['ইংলিশ উইলো ক্রিকেট ব্যাট', 'অ্যাডজাস্টেবল ডাম্বেল সেট ১০ কেজি', 'ফুটবল প্রো সাইজ ৫ ফিফা'], photos: ['https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৭. গাড়ি ও মোটরসাইকেল এক্সেসরিজ', code: 'AUT', basePrice: 1750, tax: 7.5, ship: 70, warranty: '১২ মাসের ওয়ারেন্টি', box: '১টি অটো/বাইক এক্সেসরিজ ও মাউন্টিং কিট', variants: ['সাইজ: এল | ম্যাট ব্ল্যাক', 'সাইজ: এক্সএল | গ্লসি লাল', '১২ ভোল্ট ডিজিটাল পাম্প'], nouns: ['ফুল-ফেস সার্টিফাইড হেলমেট', '৪কে ডুয়াল ড্যাশ ক্যামেরা গাড়ির'], photos: ['https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৮. পোষা প্রাণীর খাবার ও সামগ্রী', code: 'PET', basePrice: 780, tax: 5, ship: 60, warranty: 'ভেটেরিনারি অনুমোদিত', box: '১টি এয়ারটাইট পেট ফুড/এক্সেসরিজ প্যাক', variants: ['১.২ কেজি ওশান ফিশ', '৩ কেজি চিকেন ও রাইস', '৫ লিটার ক্যাট লিটার'], nouns: ['বিড়ালের ওশান ফিশ ড্রাই ফুড', 'কুকুরের চিকেন ও রাইস ফুড'], photos: ['https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80'] },
+            { name: '১৯. বাগান ও কৃষি সামগ্রী', code: 'AGR', basePrice: 490, tax: 0, ship: 60, warranty: 'উচ্চ অঙ্কুরোদগম গ্যারান্টি', box: '১টি বাগান/কৃষি প্যাক ও সার নির্দেশিকা', variants: ['৫ কেজি কেঁচো সার', 'হাইব্রিড সবজি বীজ কম্বো', '২ লিটার প্রেসার স্প্রেয়ার'], nouns: ['সেলফ-ওয়াটারিং সিরামিক টব', 'বাগান কাটার প্রুনিং শিয়ার্স'], photos: ['https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80'] },
+            { name: '২০. উপহার ও হস্তশিল্প', code: 'GFT', basePrice: 1100, tax: 5, ship: 60, warranty: 'বাংলাদেশি কারিগরদের হাতে তৈরি', box: '১টি প্রিমিয়াম গিফট বক্স ও শুভেচ্ছা কার্ড', variants: ['নকশিকাঁথা সেলাই সংস্করণ', 'টেরাকোটা মাটির কারুকাজ', 'সোনালী পাটের গিফট বক্স'], nouns: ['পাটের তৈরি প্রিমিয়াম গিফট বক্স', 'টেরাকোটা মাটির ডিনার ও শোপিস'], photos: ['https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80'] }
+          ];
+          const adjs = ['প্রো', 'আল্ট্রা', 'অর্গানিক', 'প্রিমিয়াম', 'স্মার্ট', 'ক্লাসিক', 'ডিলাক্স', 'এক্সক্লুসিভ', 'রয়েল', 'মাস্টার', 'ইকো-পিওর', 'সুপার', 'গোল্ডেন', 'মেগা', 'এলিট', 'স্টুডিও', 'সিগনেচার', 'অ্যাক্টিভ', 'খাঁটি', 'প্রাইম', 'কমপ্যাক্ট', 'স্পেশাল', 'মডার্ন', 'ঐতিহ্যবাহী', 'প্লাস'];
+          const brands = ['বাংলা সিলেক্ট', 'পদ্মা ক্রাফট', 'দেশি অরিজিন', 'যমুনা টেক', 'মেঘনা স্টাইল', 'সুন্দরবন পিওর', 'বেঙ্গল হোম', 'ঢাকা প্রো'];
+
+          const generated500 = [];
+          let idx = 1;
+          cats20.forEach((cat, cIdx) => {
+            for (let i = 0; i < 25; i++) {
+              const adj = adjs[(cIdx * 3 + i) % adjs.length];
+              const brand = brands[(cIdx + i) % brands.length];
+              const noun = cat.nouns[i % cat.nouns.length];
+              const title = `${brand} ${adj} ${noun}`;
+              const sku = `${cat.code}-${1000 + idx}`;
+              const price = Math.round(cat.basePrice * (0.75 + ((i * 7 + cIdx * 3) % 18) * 0.12));
+              const cost = Math.round(price * 0.62);
+              const ship = price >= 2500 ? 0 : cat.ship;
+              const variant = cat.variants[i % cat.variants.length];
+              let img1, img2, img3;
+              if (photoLib && photoLib.resolveItemPhotos) {
+                [img1, img2, img3] = photoLib.resolveItemPhotos(noun, cat.photos, i, title, sku);
+              } else {
+                const pLen = cat.photos.length;
+                img1 = cat.photos[i % pLen];
+                img2 = cat.photos[(i + 1) % pLen];
+                img3 = cat.photos[(i + 2) % pLen];
+              }
+
+              generated500.push({
+                id: `prd_${String(idx).padStart(3, '0')}`,
+                photoVersion: 'v3_unique_images_folder',
+                sku,
+                barcode: `894${String(cIdx + 10).padStart(2, '0')}${String(i + 100).padStart(3, '0')}${idx % 10}`,
+                title,
+                name: title,
+                department: cat.name,
+                category: cat.name,
+                brand,
+                variant,
+                variants: cat.variants,
+                description: `বাংলা মার্ট-এর "${cat.name}" ক্যাটাগরির সেরা মানের ${title}। ভ্যারিয়েন্ট: ${variant}। শতভাগ আসল ও যাচাইকৃত মানের নিশ্চয়তাসহ সারা বাংলাদেশে দ্রুত হোম ডেলিভারি উপলব্ধ।`,
+                whatsInTheBox: cat.box,
+                shippingCost: ship,
+                freeShippingEligible: ship === 0,
+                estimatedDelivery: ship === 0 ? '২৪-৪৮ ঘণ্টা (ফ্রি এক্সপ্রেস)' : '২-৩ কার্যদিবস',
+                weight: `${(0.25 + ((idx % 14) * 0.25)).toFixed(2)} কেজি`,
+                warranty: cat.warranty,
+                cost,
+                price,
+                taxRate: cat.tax,
+                stock: i === 1 ? 4 : 15 + ((idx * 5) % 60),
+                reorderLevel: 8,
+                unit: 'পিস',
+                image: img1,
+                images: [img1, img2, img3]
+              });
+              idx++;
+            }
+          });
+
+          localStorage.setItem('nm_products', JSON.stringify(generated500));
+          await this.bulkPut('settings', [{ id: 'store_config', storeName: 'বাংলা মার্ট (Bangla Mart)', currency: 'BDT', locale: 'bn-BD', paperSize: '80mm', brandColor: '#006a4e', defaultTaxRate: 7.5 }]);
+          await this.bulkPut('staff', [
+            { id: 'stf_1', username: 'admin', password: 'admin', name: 'Avijit Biswas', initials: 'AB', role: 'Admin', pin: '1234', active: true },
+            { id: 'stf_2', username: 'elena', password: 'password', name: 'Elena Rostova', initials: 'ER', role: 'Manager', pin: '2222', active: true },
+            { id: 'stf_3', username: 'marcus', password: 'password', name: 'Marcus Vance', initials: 'MV', role: 'Cashier', pin: '3333', active: true }
+          ]);
+          const pA = generated500[0];
+          const pB = generated500[75];
+          const pC = generated500[150];
+          await this.bulkPut('sales', [
+            { id: 'sale_101', invoiceNo: 'INV-20261128-4812', createdAt: nowIso, customerName: 'Michael Chen', items: [{ sku: pB.sku, name: pB.title, department: pB.department, qty: 1, price: pB.price }], grandTotal: pB.price, profitTotal: Number((pB.price - pB.cost).toFixed(2)), paymentMethod: 'Card', status: 'Completed' },
+            { id: 'sale_102', invoiceNo: 'INV-20261128-4819', createdAt: nowIso, customerName: 'Sarah Jenkins', items: [{ sku: pA.sku, name: pA.title, department: pA.department, qty: 2, price: pA.price }], grandTotal: Number((pA.price * 2).toFixed(2)), profitTotal: Number(((pA.price - pA.cost) * 2).toFixed(2)), paymentMethod: 'Mobile Wallet', status: 'Completed' }
+          ]);
+          await this.bulkPut('onlineOrders', [
+            {
+              id: 'ord_5001', orderNumber: 'WEB-2026-9041', createdAt: nowIso, customerName: 'Michael Chen', phone: '+1 (555) 742-9918',
+              deliveryMethod: 'Express Home Delivery', shippingAddress: '418 Harbor View Apt 9B, Metro City',
+              courierName: 'NovaExpress Fleet', trackingNumber: 'TRK-8841209-BD', deliveryStatus: 'Out for Delivery',
+              paymentMethod: 'Online Card', paymentStatus: 'Paid', shippingFee: pC.shippingCost,
+              items: [{ sku: pC.sku, name: pC.title, department: pC.department, qty: 1, price: pC.price }],
+              subtotal: pC.price, grandTotal: Number((pC.price + pC.shippingCost).toFixed(2)),
+              timeline: [{ status: 'Order Placed', time: nowIso, note: 'Online order received' }, { status: 'Out for Delivery', time: nowIso, note: 'Rider dispatched' }]
+            },
+            {
+              id: 'ord_5002', orderNumber: 'WEB-2026-9042', createdAt: nowIso, customerName: 'Sarah Jenkins', phone: '+1 (555) 319-4820',
+              deliveryMethod: 'Same-Day Grocery Delivery', shippingAddress: '192 Oakridge Lane, Westside',
+              courierName: 'Local Rider Van #04', trackingNumber: 'TRK-8841255-BD', deliveryStatus: 'Packed',
+              paymentMethod: 'Cash on Delivery (COD)', paymentStatus: 'COD Pending', shippingFee: pA.shippingCost,
+              items: [{ sku: pA.sku, name: pA.title, department: pA.department, qty: 2, price: pA.price }],
+              subtotal: Number((pA.price * 2).toFixed(2)), grandTotal: Number((pA.price * 2 + pA.shippingCost).toFixed(2)),
+              timeline: [{ status: 'Order Placed', time: nowIso, note: 'Web checkout' }, { status: 'Packed', time: nowIso, note: 'Ready for rider' }]
+            }
+          ]);
+          return true;
+        }
+      };
+
+      const ROLE_PERMISSIONS = {
+        Admin: ['dashboard', 'pos', 'orders', 'sales', 'inventory', 'coupons', 'suppliers', 'customers', 'reports', 'staff', 'settings'],
+        Manager: ['dashboard', 'pos', 'orders', 'sales', 'inventory', 'coupons', 'suppliers', 'customers', 'reports'],
+        Cashier: ['pos', 'orders', 'sales', 'customers']
+      };
+
+      const AuthService = {
+        async getCurrentSession() {
+          if (sessionStorage.getItem('novamart_admin_authenticated') !== 'true') return null;
+          const list = await db.getAll('staff');
+          const saved = localStorage.getItem('novamart_active_staff_id');
+          return list.find((s) => s.id === saved) || list[0] || { id: 'stf_1', username: 'admin', name: 'Avijit Biswas', initials: 'AB', role: 'Admin', pin: '1234' };
+        },
+        async loginWithCredentials(username, password) {
+          const u = String(username || '').trim().toLowerCase();
+          const p = String(password || '').trim();
+          const list = await db.getAll('staff');
+          const found = list.find((s) => ((s.username || '').toLowerCase() === u || s.name.toLowerCase() === u) && (s.password === p || (u === 'admin' && p === 'admin')));
+          if (!found && !(u === 'admin' && p === 'admin')) throw new Error('Invalid Login ID or Password. Hint: admin / admin');
+          const user = found || { id: 'stf_1', username: 'admin', name: 'Avijit Biswas', initials: 'AB', role: 'Admin', pin: '1234' };
+          sessionStorage.setItem('novamart_admin_authenticated', 'true');
+          localStorage.setItem('novamart_active_staff_id', user.id);
+          await this.logActivity(user, 'Admin logged into Control Panel');
+          return user;
+        },
+        async loginWithPin(staffId, pin) {
+          const staff = await db.getById('staff', staffId);
+          if (!staff) throw new Error('Staff account not found.');
+          if (staff.pin && staff.pin !== String(pin).trim()) throw new Error('Invalid 4-digit security PIN.');
+          sessionStorage.setItem('novamart_admin_authenticated', 'true');
+          localStorage.setItem('novamart_active_staff_id', staff.id);
+          await this.logActivity(staff, `Signed in to POS terminal (${staff.role})`);
+          return staff;
+        },
+        logout() {
+          sessionStorage.removeItem('novamart_admin_authenticated');
+        },
+        canAccess: (role, mod) => (ROLE_PERMISSIONS[role] || []).includes(mod),
+        async logActivity(user, action) {
+          if (!user) return;
+          await db.put('activityLogs', { id: Utils.uid('act'), createdAt: new Date().toISOString(), staffName: user.name, role: user.role, action });
+        }
+      };
+
+      return { Utils, db, AuthService };
+    }
+  </script>
 </body>
 </html>
